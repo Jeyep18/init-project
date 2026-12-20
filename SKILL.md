@@ -53,7 +53,7 @@ Free-tier limits, prices, compliance tiers, model names, and versions change. Wh
 
 ### Phase 5 — Skill discovery and recommendation
 
-Follow `references/skill-discovery.md`: inventory installed skills, map project phases to them, search and vet skills for uncovered needs, and produce the skills plan with install commands. Never install anything yourself. If the prompt will run on someone else's machine, skip the local inventory but still recommend vetted skills marked "verify installed, else install", and tell the downstream agent to inventory its own skills first.
+Follow `references/skill-discovery.md`: start from the user's profile (`~/.agents/init-prompt/profile.md`) when it exists, applying its scopes (always / when / opt-in) to this project; then inventory installed skills, map remaining project phases to them, search and vet skills for uncovered needs, and produce the skills plan with install commands. Never install anything yourself. If the prompt will run on someone else's machine, skip the local inventory but still recommend vetted skills marked "verify installed, else install", and tell the downstream agent to inventory its own skills first.
 
 ### Phase 6 — Agents and tooling
 

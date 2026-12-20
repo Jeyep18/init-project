@@ -203,7 +203,12 @@ Avoid generic AI-dashboard styling: [specific don'ts].
 
 ## 12. Skills
 
-[Skills table from skill-discovery: phase | skill | installed/recommended + install command | use it for. Plus the rules: phase-scoped, max two active, report missing, search and propose new skills when a recurring gap appears.]
+[Skills table from skill-discovery (profile first): phase | skill | scope (always / always, ambient / when: … / opt-in) | status (installed / built-in or plugin, which tool / user-invoked: ask me to run `/skill` / recommended or not installed + install command / verify installed, else install) | use it for. Plus the rules, worded as in skill-discovery §4: load a skill only for its task; at most two non-ambient skills loaded for the current task; routers stop counting after handing off; a specialist replaces the general skill for its task; opt-in only with my approval; report missing skills and continue; search and propose new skills when a recurring gap appears. If tdd is listed, name the test framework for this stack.]
+
+Make this routing permanent. In M1, create `AGENTS.md` and `CLAUDE.md`, or merge into them if they exist (never overwrite other content):
+- `AGENTS.md` at the project root with a `## Skills` section: the table above and its rules, written as standing instructions for every future session.
+- `CLAUDE.md` containing `@AGENTS.md`, so Claude Code loads the same instructions.
+Keep the section short. Update it when the skills plan changes.
 
 ## 13. Agents and orchestration [include only if multiple agents/models]
 
@@ -228,14 +233,14 @@ Avoid generic AI-dashboard styling: [specific don'ts].
 
 Milestones (vertical slices, each shippable):
 - M0 Research and plan → approval gate
-- M1 Foundation: project setup, design tokens, DB, test harness
+- M1 Foundation: project setup, `AGENTS.md` skill routing + `CLAUDE.md` pointer, design tokens, DB, test harness
 - M2 Core flow end to end
 - M3 [differentiating feature]
 - M4 [analytics / polish / offline]
 - M5 Hardening: a11y, security, performance
 - M6 Launch/validation: landing page, demo data, pilot plan
 - M7 Portfolio: README, case study, diagrams, measured results [if portfolio is a goal]
-[Adapt milestones to the archetype. Data pipeline: M1 ingest + quarantine, M2 transforms + quality tests, M3 thin dashboard/export. Game/media: M1–M2 greybox vertical slice + playtest before final art, later packaged-build playtests.]
+[Adapt milestones to the archetype. Data pipeline: M1 ingest + quarantine, M2 transforms + quality tests, M3 thin dashboard/export. Game/media: M1–M2 greybox vertical slice + playtest before final art, later packaged-build playtests. For every archetype, keep the AGENTS.md skill routing + CLAUDE.md pointer in M1.]
 Name the smallest useful release if time runs short.
 
 ## 16. Risks

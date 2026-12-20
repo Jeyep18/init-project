@@ -75,6 +75,8 @@ Run against the draft prompt. For each applicable item that is missing, add it. 
 ## Agent workflow
 - [ ] Plan-first and approval gate
 - [ ] Skills plan with phases, statuses, install commands, ongoing discovery rule
+- [ ] Profile applied if present: always skills included, when-skills filtered to this project, opt-in skills gated
+- [ ] M1 creates `AGENTS.md` skill routing and a `CLAUDE.md` with `@AGENTS.md`
 - [ ] Agent allocation or single-agent rule
 - [ ] Ban on commits, deploys, purchases, external messages without authorization
 - [ ] Required first-response structure

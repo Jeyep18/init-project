@@ -85,14 +85,17 @@ stateDiagram-v2
 Store all money as integer centavos. Outstanding balance = order total − (payments − refunds).
 
 ## 12. Skills
-| Phase | Skill | Status | Use it for |
-| --- | --- | --- | --- |
-| Design routing | ask-emil | installed | pick the right design skill for each screen |
-| UI | emil-design-engineering | installed | forms, states, touch, final UI review |
-| Components | shadcn | installed | find and theme components |
-| Architecture | graphify | installed | map modules and data flow once code exists |
-| E2E | webapp-testing | recommended: `npx skills add anthropics/skills@webapp-testing -g` | Playwright journeys |
+| Phase | Skill | Scope | Status | Use it for |
+| --- | --- | --- | --- | --- |
+| Every phase (ambient) | ponytail | always, ambient | installed | smallest complete change |
+| Design routing | ask-emil | when: web-ui | installed | pick the right design skill for each screen |
+| UI | emil-design-engineering | when: web-ui | installed | forms, states, touch, final UI review |
+| Components | shadcn | when: web-ui | installed | find and theme components |
+| Architecture | graphify | always | installed | map modules and data flow once code exists |
+| E2E | webapp-testing | when: web-ui and standard | recommended: `npx skills add anthropics/skills@webapp-testing -g` | Playwright journeys |
+Rules: load a skill only for its task; at most two non-ambient skills loaded for the current task (routers stop counting after handing off; a specialist replaces the general skill); opt-in only with my approval; if a listed skill is missing, continue and tell me.
 When a recurring task has no skill, run `npx skills find <query>`, vet the result, and propose it to me before installing.
+In M1, create or merge `AGENTS.md` (`## Skills` with this table and rules) and a `CLAUDE.md` containing `@AGENTS.md`.
 
 ## 19. Your first response
 1. Executive assessment ... 12. Open questions. Then stop and wait for approval.

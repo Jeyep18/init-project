@@ -9,7 +9,8 @@ Most project kickoffs with AI agents start with a half-formed idea, like "build 
 - **Picks a fitting architecture.** It starts from a set of archetypes (local-first PWA, BaaS app, API + worker or on-prem, data pipeline, mobile, bot, CLI, game engine or desktop, AI features) and leans toward free tiers with a clear upgrade path.
 - **Sizes the prompt.** *Light* ceremony for personal, learning and short projects; *Standard* for public products. *Production gates* (compliance, tenancy, legal checks) are added whenever regulated data, payments, minors or B2B are involved.
 - **Adapts to the user.** It replies in the user's language and at their technical level, handles a separate builder (for example, a shop owner whose nephew codes the app), respects locked decisions, and offers a co-builder mode when learning is the goal.
-- **Recommends skills.** It checks which skills you already have installed, then searches the open skills ecosystem (`npx skills find`) to fill gaps. It vets what it finds and gives you install commands.
+- **Recommends skills.** It starts from your personal profile, if you have one. Then it checks which skills you already have installed, and searches the open skills ecosystem (`npx skills find`) to fill any gaps. It vets what it finds and gives you install commands.
+- **Makes skill routing permanent.** The generated prompt has the agent create a project `AGENTS.md` with a skills section, plus a `CLAUDE.md` that imports it. Every later session in Claude Code or Codex then follows the same routing.
 - **Writes the prompt.** The prompt covers:
   - problem analysis, jobs to be done and success criteria
   - MVP scope (MoSCoW) and acceptance criteria
@@ -49,6 +50,22 @@ ln -s ~/.agents/skills/init-prompt ~/.claude/skills/init-prompt
 ln -s ~/.agents/skills/init-prompt ~/.codex/skills/init-prompt
 ```
 
+## Personal profile (optional)
+
+Tell the skill which of your skills to build every project around:
+
+```bash
+mkdir -p ~/.agents/init-prompt
+cp ~/.agents/skills/init-prompt/profile.example.md ~/.agents/init-prompt/profile.md
+```
+
+Each skill in the profile gets one of three scopes:
+- `always`: used in every project.
+- `when: <condition>`: used only when the condition fits, for example `web-ui`, `data-heavy` or `production-gates`.
+- `opt-in`: suggested, but only used with your approval, for example paid or multi-provider skills.
+
+You can also give each skill its phase, its role and the router it belongs to. The profile lives outside the repo, so your setup stays private and updating the skill never overwrites it.
+
 ## Use
 
 ```
@@ -69,6 +86,7 @@ references/skill-discovery.md         inventory, search, vet, and recommend skil
 references/prompt-template.md         output skeleton
 references/omission-checklist.md      self-review for commonly forgotten items
 references/example-output.md          condensed example of the expected depth
+profile.example.md                    template for your personal skill profile
 ```
 
 ## Validation
