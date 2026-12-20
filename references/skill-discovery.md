@@ -17,6 +17,8 @@ for d in ~/.claude/skills ~/.agents/skills ~/.codex/skills; do
 done
 ```
 
+If the prompt will run on someone else's machine (a different builder), skip the local inventory: still search and vet skills per phase, list each with its install command marked "verify installed, else install", and tell the downstream agent to inventory its own skills first.
+
 If the session already lists available skills, use that list instead of reading files. It also includes plugin and built-in skills that are not in those folders.
 
 ## 2. Map phases to skills
@@ -28,6 +30,8 @@ Cover each phase the project actually has. Typical phases and the kind of skill 
 | Planning and requirements | brainstorming, grilling, spec writing, ticket breakdown, domain modeling |
 | Research | deep research, competitor research |
 | Architecture and data | codebase mapping or knowledge graphs, schema design, migrations |
+| Data engineering | SQL/dbt modeling, data-quality testing, pipeline patterns, notebooks |
+| Game / native | engine-specific skills (e.g. Godot), asset pipelines, packaging |
 | Frontend and design | design engineering, design systems, component libraries (e.g. shadcn), accessibility, motion |
 | Implementation discipline | TDD, minimal-change or anti-overengineering, safe refactor |
 | Testing and QA | webapp testing, e2e, verification-before-completion |
@@ -40,7 +44,7 @@ Rules for the plan:
 
 - At most two focused skills active per phase. Never two competing skills for the same job.
 - Prefer one router skill (a skill that picks other skills) where the user has one.
-- Mark each skill **installed**, **built-in/plugin**, or **recommended to install** (with command).
+- Mark each skill **installed**, **built-in/plugin**, **recommended to install** (with command), or, for a separate builder's machine, **verify installed, else install** (with command).
 - If every important phase is covered, do not invent a recommendation just to fill the column.
 - Skills that cost money, send data externally, or route to other model providers must be flagged as opt-in.
 

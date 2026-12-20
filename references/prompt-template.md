@@ -20,7 +20,9 @@ My goals for this project, in priority order:
 3. [e.g. revenue through affordable paid features]
 4. [e.g. learn X]
 
-About me: [skill level, team size, time available, budget]. Adjust explanations and scope to this.
+About the builder: [skill level, team size, time available, budget]. [If the builder is not the person with the problem: "End user: [who]. Builder: [who]."] Adjust explanations and scope to this.
+Ceremony: [Light / Standard]. Production gates: [on — reason / off]. Keep process proportional to this.
+[If learning is a top goal: "Work as a co-builder. Explain each concept briefly before code, scaffold the boring parts, and leave [the parts I want to learn] for me to write, then review my attempt."]
 
 Do not start implementing. First research, validate, plan, and propose. Wait for my explicit approval before creating or modifying files.
 
@@ -35,7 +37,7 @@ Do not start implementing. First research, validate, plan, and propose. Wait for
 ### Current workarounds and why they fail
 [List each workaround with its failure mode: time, errors, cost, stress.]
 
-### Jobs to be done
+### Jobs to be done [Standard only; skip if user and flow are already concrete]
 [3–6 "When I ..., I want to ..., so I can ..." statements.]
 
 ### Success criteria
@@ -54,13 +56,14 @@ Do not start implementing. First research, validate, plan, and propose. Wait for
 - Non-negotiables: [e.g. no required sign-up to try, no paid APIs, no third-party data sharing]
 - Do not introduce paid services, deployments, external integrations, or new subscriptions without my approval.
 
-## 4. Research phase (do this first)
+## 4. Research phase (do this first) [Light ceremony: only verify docs, limits, and licenses — plus compliance obligations and vendor tiers if Production gates are on. Segment and solution locked: keep to vendor/compliance verification and a brief positioning check.]
 
 Research with current, citable sources:
-- Existing products and free alternatives: [named candidates]. Build a comparison matrix: audience, price, core features, setup effort, mobile UX, gaps.
-- User communities and complaints relevant to [domain].
+- [Segment/solution unlocked, Standard] Existing products and free alternatives: [named candidates]. Build a comparison matrix: audience, price, core features, setup effort, mobile UX, gaps.
+- [Segment/solution unlocked, Standard] User communities and complaints relevant to [domain].
 - Relevant regulations: [e.g. local data privacy law, payments rules].
-- Verify current free-tier limits and pricing for every service in the proposed stack.
+- Verify current plan limits, pricing, commercial-use terms, and compliance tiers for every service in the proposed stack.
+- [Data-heavy] Profile the source dataset: license, exact columns, quirks and missing values, small-sample rates.
 Be willing to recommend a narrower product if the concept is too broad.
 
 ## 5. Product scope
@@ -77,15 +80,15 @@ Be willing to recommend a narrower product if the concept is too broad.
 ### Feature details
 [For each Must feature: behavior, inputs/outputs with a concrete domain example, edge cases, and what must never happen (e.g. never invent missing values, never auto-confirm uncertain data).]
 
-### User stories and acceptance criteria
+### User stories and acceptance criteria [Light, or feature details already cover edge cases: a compact acceptance checklist instead]
 [Given/When/Then for each Must feature.]
 
 ## 6. Architecture
 
 ### Style
-[e.g. local-first modular monolith with static hosting / BaaS-backed SaaS / API + worker. Justify and name what is deliberately avoided.]
+[e.g. local-first modular monolith with static hosting / BaaS-backed SaaS / API + worker / Godot scene tree with autoload services / batch data pipeline. Justify and name what is deliberately avoided. If the stack is locked by the user, state it as given and list only verification points.]
 
-### System context
+### System context [or scene tree for games]
 ```mermaid
 flowchart LR
   user([Primary user]) -->|uses| app[Product]
@@ -103,7 +106,7 @@ flowchart TB
   repo --> db[(Database)]
 ```
 
-### Core flow sequence
+### Core flow sequence [or core loop for games]
 ```mermaid
 sequenceDiagram
   actor U as User
@@ -120,14 +123,14 @@ sequenceDiagram
 [Presentation, application, domain, persistence, infrastructure: what lives where. Keep domain logic framework-independent and unit-testable.]
 
 ### Tech stack
-[Table: concern | choice | why | alternative considered. Pin "verify current version" for each.]
+[Table: concern | choice | why | alternative considered. When the stack is locked: concern | locked choice | verification points. Pin "verify current version" for each.]
 
 ### Project structure
 [Directory tree adapted to features. Tell the agent to avoid empty folders.]
 
 ## 7. Data
 
-### Entity relationship diagram
+### Entity relationship diagram [only when there are multiple persisted entities; pipelines use a data lineage diagram; otherwise describe save/config data in a short table]
 ```mermaid
 erDiagram
   ENTITY_A ||--o{ ENTITY_B : has
@@ -140,7 +143,7 @@ erDiagram
 ### Data dictionary and rules
 [Per entity: key fields, constraints, indexes, deletion behavior, history/snapshot rules. Money as integer minor units. Timezone. Schema versioning and migrations.]
 
-### Lifecycle
+### Lifecycle [state diagram per lifecycle entity, e.g. order status or player/enemy/game states]
 ```mermaid
 stateDiagram-v2
   [*] --> Draft
@@ -150,13 +153,13 @@ stateDiagram-v2
 ```
 
 ### Data pipeline and analytics [if data-heavy]
-[Raw input → normalization → extraction → validation → human confirmation → storage → aggregation → visualization. KPI definitions with formula, date basis, exclusions, missing-data behavior. Evaluation dataset and metrics if there is parsing/ML.]
+[Source → ingest → validate → transform → store → aggregate → visualize, as a lineage diagram. Table grain, idempotent re-runs, bad-row quarantine, data-quality tests, source licensing/ToS. KPI definitions with formula, date basis, exclusions, missing-data and small-sample behavior. Evaluation dataset and metrics if there is parsing/ML.]
 
 ## 8. Infrastructure, hosting and cost
 
-[Hosting, database, auth, storage, email, background jobs: each with the free-tier limit, what happens at the limit, and the upgrade path. Include a cost table for 0 / 100 / 1,000 users when any service is metered; for purely static/local apps one line suffices.]
+[Hosting, database, auth, storage, email, background jobs, distribution (app stores, itch.io, Steam): each with plan limits, commercial-use terms, what happens at the limit, and the upgrade path. Include a cost table for 0 / 100 / 1,000 users when any service is metered; for purely static/local apps one line suffices.]
 
-[Deployment diagram if there is a server-side runtime besides static hosting:]
+[Deployment diagram if there is a server-side runtime or scheduled runners besides static hosting:]
 ```mermaid
 flowchart LR
   dev[GitHub repo] -->|CI| host[Static host / runtime]
@@ -168,26 +171,32 @@ Official references to consult and cite:
 
 ## 9. Security and privacy
 
-- Threat model lite: [assets, actors, top 5 threats and mitigations].
-- Auth and authorization: [approach, or why none in MVP].
-- Input validation at every boundary ([schema library]).
+[Keep only what applies to this runtime and domain.]
+- Threat model lite [Standard; Light: short risk list]: [assets, actors, top 5 threats and mitigations].
+- Auth and authorization: [approach, or why none in MVP]. [B2B/multi-user: tenant isolation, roles, audit log.]
+- Input validation at every boundary ([schema library]); safe deserialization of files and saves.
 - Secrets: never in the repo or client bundle.
 - Personal data: collect the minimum; retention and deletion controls; [local law].
-- Output safety: XSS escaping, CSV formula injection on exports, CSP.
+- [Web] Output safety: XSS escaping, CSV formula injection on exports, CSP.
+- [Webhooks/messaging] Signature verification, idempotency keys, consent and opt-out rules.
+- [Regulated: health, minors, payment processing, aggregated public-record analysis of named people] Named obligations, small-sample suppression where people could be identified, vendor compliance (e.g. BAA), consent/transparency, human review, and a legal check before any real data.
+- [Media/content] Third-party asset and code licenses.
 - Do not claim legal compliance without review.
 
 ## 10. Monetization [if revenue is a goal]
 
-- Free tier: [features; never lock users out of their existing data].
-- Paid tier(s): [features, price hypotheses in local currency, one-time vs subscription and why].
+- Model: [freemium / free trial or pilot / one-time purchase / storefront sale or pay-what-you-want / subscription] and why.
+- Free part (if any): [features; never lock users out of their existing data].
+- Paid part: [features, price hypotheses in local currency].
 - Payments: research [local providers] fees and eligibility; start with [simplest viable method].
 - Entitlements: one central feature-gating module; be honest about client-side enforcement limits.
 - Validation plan: how to test willingness to pay. Do not fabricate projections.
 
 ## 11. Design system and UX
 
-Create `DESIGN.md` before building production screens. Present 2–3 distinct visual directions first.
-Cover: principles, semantic color tokens (OKLCH), typography scale, spacing, radius, elevation, icons, buttons, forms and validation, status indicators, data viz, empty/loading/error states, dialogs/drawers, motion, keyboard, accessibility (WCAG 2.2 AA), dark mode, writing style.
+[Light ceremony, locked UI kit, or CLI/data-first: one direction and a short DESIGN.md. Games/native apps: replace web tokens and WCAG items with art direction, readability, audio, input mapping, and platform accessibility/comfort options.]
+Create `DESIGN.md` before building production screens. [UI open and Standard: present 2–3 distinct visual directions first. Otherwise: one direction, and DESIGN.md covers only overrides to the locked kit.]
+Cover [as applicable]: principles, semantic color tokens (OKLCH), typography scale, spacing, radius, elevation, icons, buttons, forms and validation, status indicators, data viz, empty/loading/error states, dialogs/drawers, motion, keyboard, accessibility (WCAG 2.2 AA), dark mode, writing style.
 Primary screens: [list with what each must answer for the user].
 Interaction standards: 44px touch targets, 16px mobile inputs, visible focus, no hover-only actions, reduced motion, no layout shift.
 Avoid generic AI-dashboard styling: [specific don'ts].
@@ -198,20 +207,22 @@ Avoid generic AI-dashboard styling: [specific don'ts].
 
 ## 13. Agents and orchestration [include only if multiple agents/models]
 
-[Lead agent and its ownership. Each helper: model, responsibilities, deliverable format. Rules: one lead, max two concurrent helpers, bounded tasks, disjoint file ownership, focused context, lead verifies findings, no silent provider substitution, no private data to other providers.]
+[Lead agent and its ownership. Each helper: model, responsibilities, deliverable format. If the tools are separate subscriptions with no shared harness, define manual handoff artifacts (briefs, specs, diffs, review notes in docs/) and who owns each file area; use separate git branches or sequential turns so working trees do not collide. Rules: one lead, max two concurrent helpers, bounded tasks, disjoint file ownership, focused context, lead verifies findings, no silent provider substitution, no private data to other providers.]
 
 [If single agent: "Work as a single agent. Delegate only bounded, independent research or review when it clearly helps."]
 
 ## 14. Engineering standards and testing
 
-- Language/strictness: [e.g. TypeScript strict]. Lint + format + typecheck in CI.
+- Language/strictness: [e.g. TypeScript strict]. Lint + format + typecheck [in CI for Standard; locally for Light].
 - Unit tests: [domain-specific list: calculations, parsing, state transitions].
 - Integration tests: [persistence, transactions, migrations, import/export].
-- E2E tests: [critical user journeys].
-- Performance: measure with [N] synthetic records; report real numbers.
+- [Standard] E2E tests: [critical user journeys].
+- [Standard, or games] Performance: measure with [N] synthetic records or a target frame/latency budget; report real numbers.
+- Human validation: [usability sessions / playtests] with [N] people; packaged-build smoke test on target OS/devices.
 - Observability: error reporting and privacy-respecting usage metrics [if any].
 - Backups/data portability: export and restore tested across schema versions.
-- CI: [free CI, e.g. GitHub Actions] running the checks on every push.
+- [Data-heavy] Data-quality tests: schema contracts, null/uniqueness/range checks, reconciliation, quarantine verification.
+- [Standard] CI: [e.g. GitHub Actions] running the checks on every push. [Light ceremony: no CI; run unit tests on core logic plus one smoke test locally; skip E2E suites and benchmarks.]
 
 ## 15. Delivery plan
 
@@ -224,6 +235,7 @@ Milestones (vertical slices, each shippable):
 - M5 Hardening: a11y, security, performance
 - M6 Launch/validation: landing page, demo data, pilot plan
 - M7 Portfolio: README, case study, diagrams, measured results [if portfolio is a goal]
+[Adapt milestones to the archetype. Data pipeline: M1 ingest + quarantine, M2 transforms + quality tests, M3 thin dashboard/export. Game/media: M1–M2 greybox vertical slice + playtest before final art, later packaged-build playtests.]
 Name the smallest useful release if time runs short.
 
 ## 16. Risks
@@ -239,18 +251,19 @@ Never fabricate users, testimonials, metrics, accuracy, or revenue.
 
 ## 18. Definition of done (MVP)
 
-[Checklist: core flow works on target devices, tests pass in CI, a11y checks pass, export/restore works, docs exist, measured results recorded, known limitations listed.]
+[Checklist: core flow works on target devices, tests pass (in CI for Standard), a11y checks pass, export/restore works, docs exist, measured results recorded, known limitations listed.]
 
 ## 19. Your first response
 
+[Items already locked by me (stack, segment, price, UI kit) become one-line verification notes, never re-justified. Light ceremony: at most 6 items — plan, architecture with diagrams, data, risks (with compliance obligations, vendor tiers, and the legal gate if Production gates are on), milestones, open questions. Drop items that do not apply.]
 Reply with:
 1. Executive assessment of the opportunity and biggest risk.
-2. Research findings with citations and a competitor matrix.
-3. Recommended target segment and MVP scope (MoSCoW).
+2. Research findings with citations [and a competitor matrix, if Standard ceremony and the segment is not locked].
+3. Recommended target segment [if not locked] and MVP scope (MoSCoW).
 4. Architecture proposal with the diagrams above refined.
-5. Data model with ERD and data dictionary.
-6. Tech stack with justification and verified free-tier limits.
-7. 2–3 design directions.
+5. Data model [ERD + data dictionary; or save/config schema; plus pipeline lineage and KPIs if data-heavy].
+6. Tech stack [justify only unlocked choices] with verified plan, commercial-use, and compliance limits.
+7. Design direction(s) [2–3 if open; 1 if Light, data-first, or UI kit locked].
 8. Security and privacy risks.
 9. Monetization feasibility [if applicable].
 10. Skills plan and agent allocation.
