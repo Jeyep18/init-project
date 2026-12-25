@@ -1,102 +1,89 @@
-# Example output (condensed)
+# Example walkthrough (condensed)
 
-This shows the expected depth and tone. It is abridged: a real output fills every applicable template section at this level of detail. Domain: a chat-based order tracker for home-based food sellers.
+Shows the expected depth, tone, and handoff across both a **software** project and a **non-software** project.
 
-## Example clarification turn (Phase 2)
+---
 
-> User: I want an app for small sellers to manage orders.
+## Example 1 — Software project (OrderTala: chat order tracker)
+
+### Phase 2 — Grilling round (design-tree frontier)
+
+> User: "I want an app for home bakers who take orders on Messenger and keep losing track of downpayments and what to bake tomorrow."
 >
-> Assistant: Which sellers feel this most? I'd start with **home-based food sellers who take orders through Messenger and Viber**. They handle orders every day, they track downpayments by hand, and they're easy to reach in local Facebook groups. Is that right, or did you have a different group in mind?
+> Assistant:
+> ❓ **Q1** - **Primary user & device**: Should we design first for solo Filipino home bakers working mostly on a low-end Android phone with spotty internet?
+> ➡️ Yes — they hit this daily mid-chat, and mobile-first offline support prevents data loss.
+>
+> ---
+>
+> ❓ **Q2** - **Input flow**: Should the MVP paste chat messages into a deterministic parser that creates a draft order for confirmation, rather than integrating with the Messenger API?
+> ➡️ Yes — Messenger API requires business verification and ongoing review; paste-and-confirm ships in days at ₱0 cost.
+>
+> ---
+>
+> ❓ **Q3** - **Timeline & budget**: Are you building this solo in ≤2 weeks with ₱0 recurring hosting cost?
+> ➡️ Yes — that puts us on a local-first PWA (`Light` ceremony) with JSON/CSV backup.
 
-## Example brief (Phase 7)
+### Phase 4 — AI restatement & loophole verification gate
 
-> **Problem:** Home bakers lose track of orders, downpayments, and pickup times buried in chat threads.
-> **User:** Home-based food sellers who take 10–60 orders a week through chat.
-> **Solution:** The seller pastes a chat message or types shorthand. A deterministic parser turns it into a draft order for the seller to confirm. A prep board shows totals per product for the day.
-> **MVP:** capture → confirm → order list → payments → prep board → CSV/JSON export.
-> **Stack:** local-first PWA (React, TypeScript, Vite, shadcn, Dexie) on static hosting. Costs ₱0.
-> **Money:** free up to 15 orders a week. Pro is a ₱199–399 one-time purchase (a hypothesis to test).
-> **Skills:** ask-emil + emil-design-engineering (UI), shadcn, graphify (architecture), webapp-testing (to install).
-> **Agents:** one lead plus at most 2 helpers (research/frontend, data/review).
-> **Assumptions:** no Facebook API integration; Asia/Manila timezone; Taglish input.
-> Reply **ok** or send corrections.
+> Here is what I understood in my own words before I create any files:
+> - **Problem:** Solo home bakers lose track of downpayments, special requests, and next-day bake counts buried in Messenger threads.
+> - **Solution:** A mobile-first, offline-capable local PWA where the baker pastes a chat message, confirms a parsed draft order, logs GCash/cash payments, and checks a daily prep board.
+> - **In scope (MVP):** Paste-and-parse draft → manual confirm → order list → payment balance → daily prep totals → JSON/CSV export & restore.
+> - **Out of scope:** Messenger API sync, online payment processing, multi-staff accounts.
+> - **Loopholes caught & closed:**
+>   1. *Browser storage eviction* → mandatory JSON backup/restore tested across reloads.
+>   2. *Floating-point money drift* → store all amounts as integer centavos.
+>   3. *Silent parser mistakes* → parser never guesses missing prices or auto-confirms drafts.
+> - **Ceremony & gates:** `Light` ceremony, Production gates `off` (manual payment logging only; no card processing).
+> - **Verification bar:** `npm run verify` (`tsc --noEmit && eslint . && vitest run && vite build`) + manual phone-viewport smoke check.
+> - **To initialize now:** `git init`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `PROJECT_PLAN.md`, `DESIGN.md`, and (with your approval) Vite + React + TS + Tailwind + Vitest starter (`src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts`).
+>
+> **Is this exactly what you asked for, and are there any loopholes or missing constraints before I initialize the project?**
 
-## Example prompt excerpt (Phase 8)
+### Phase 6 — Project Ready handoff
 
-````markdown
-# PROJECT INITIALIZATION — OrderTala: turn chat orders into a prep board
+> ## Project Ready — OrderTala
+>
+> **Initialized in:** `C:\Projects\ordertala`
+> **Ceremony:** `Light` · **Production gates:** `off`
+>
+> ### Created
+> - `PROJECT_PLAN.md` — verbatim brief, verified plan, Mermaid architecture/ERD/order-state diagrams, milestones, Definition of Done
+> - `AGENTS.md` + `CLAUDE.md` — thin 58-line project map (`npm run verify`, domain boundaries, project skills)
+> - `DESIGN.md` — mobile-first light direction, 44px touch targets, semantic status tokens
+> - `package.json`, `.gitignore`, `src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts` — Vite + strict TS + ESLint + Vitest starter
+>
+> ### Verification run
+> - **Passed:** `npm run verify` (`tsc`, `eslint`, 1 smoke unit test, `vite build` all green)
+> - **Unverified / pending:** physical Android device check (scheduled in M2)
+>
+> ### Skills & tools
+> - **Active:** `grilling`, `tdd` (Vitest), `shadcn`, `code-review`, `/retro`
+>
+> ### Ready to start
+> **Next milestone (M1):** Deterministic order parser + centavo money domain with unit tests. Say when to begin.
 
-## 1. Your role and working mode
-Act as my senior engineer, data engineer, product designer, and mentor. We are building a mobile-first order tracker for Filipino home-based food sellers who take orders over chat...
-Do not start implementing. Research, plan, and propose first; wait for my approval before creating files.
+---
 
-## 2. Problem analysis
-### The problem
-By 10 pm a home baker is scrolling through 200 Messenger messages trying to remember who paid a ₱500 downpayment through GCash, who asked for no nuts, and how many tubs of mango float to make tomorrow...
-### Current workarounds and why they fail
-- Scrolling chats: slow, and orders get missed when threads move.
-- Notebook: no totals, and you can't search it.
-- Spreadsheet: too slow to use on a phone in the middle of a conversation.
+## Example 2 — Non-software project (Event poster series)
 
-## 5. Product scope
-### Feature details — Quick capture
-Input: "Ana 2 mango 1 ube 500 dp gcash sat 4pm centro"
-Expected draft: Customer Ana; Mango ×2, Ube ×1; paid ₱500 via GCash; Saturday 4:00 PM (confirm the date); location Centro; total unknown until prices are confirmed.
-Never invent missing prices, names, or amounts. Never auto-confirm an uncertain order.
+### Phase 6 — Project Ready handoff (abridged)
 
-## 6. Architecture
-```mermaid
-flowchart TB
-  subgraph Browser["Browser (PWA)"]
-    ui[React + shadcn UI] --> app[Application services]
-    app --> parser[Parser: normalize → extract → validate]
-    app --> money[Money and order domain]
-    app --> repo[Dexie repositories]
-  end
-  repo --> idb[(IndexedDB)]
-  ui -.export.-> files[CSV / JSON backup]
-```
-
-## 7. Data
-```mermaid
-erDiagram
-  CUSTOMER ||--o{ ORDER : places
-  ORDER ||--|{ ORDER_ITEM : contains
-  PRODUCT ||--o{ ORDER_ITEM : "sold as"
-  ORDER ||--o{ PAYMENT : receives
-  ORDER {
-    string id PK
-    string customer_id FK
-    string status
-    int total_centavos
-    datetime fulfill_at
-  }
-```
-```mermaid
-stateDiagram-v2
-  [*] --> Draft
-  Draft --> Confirmed
-  Confirmed --> Preparing
-  Preparing --> Ready
-  Ready --> Completed
-  Confirmed --> Cancelled
-  Preparing --> Cancelled
-```
-Store all money as integer centavos. Outstanding balance = order total − (payments − refunds).
-
-## 12. Skills
-| Phase | Skill | Scope | Status | Use it for |
-| --- | --- | --- | --- | --- |
-| Every phase (ambient) | ponytail | always, ambient | installed | smallest complete change |
-| Design routing | ask-emil | when: web-ui | installed | pick the right design skill for each screen |
-| UI | emil-design-engineering | when: web-ui | installed | forms, states, touch, final UI review |
-| Components | shadcn | when: web-ui | installed | find and theme components |
-| Architecture | graphify | always | installed | map modules and data flow once code exists |
-| E2E | webapp-testing | when: web-ui and standard | recommended: `npx skills add anthropics/skills@webapp-testing -g` | Playwright journeys |
-Rules: load a skill only for its task; at most two non-ambient skills loaded for the current task (routers stop counting after handing off; a specialist replaces the general skill); opt-in only with my approval; if a listed skill is missing, continue and tell me.
-When a recurring task has no skill, run `npx skills find <query>`, vet the result, and propose it to me before installing.
-In M1, create or merge `AGENTS.md` (`## Skills` with this table and rules) and a `CLAUDE.md` containing `@AGENTS.md`.
-
-## 19. Your first response
-1. Executive assessment ... 12. Open questions. Then stop and wait for approval.
-````
+> ## Project Ready — Back Draft Q4 Poster Series
+>
+> **Initialized in:** `C:\Projects\back-draft-posters`
+> **Ceremony:** `Light` · **Production gates:** `off`
+>
+> ### Created
+> - `PROJECT_PLAN.md` — verbatim brief, event copy/dates, 1080×1350 IG + A3 print specs, concept-to-export pipeline diagram, sign-off rubric
+> - `DESIGN.md` — brand palette, display/body font pairings, safe-margin & print-bleed rules, style don'ts
+> - `AGENTS.md` + `CLAUDE.md` — 45-line project map (asset rules, visual review gate, creative skills)
+> - `assets/LICENSES.md`, `working/event-1-notes.md`, `.gitignore` (ignoring `exports/` renders)
+>
+> ### Verification run
+> - **Passed:** workspace files verified, brand fonts confirmed installed locally, export dimensions/bleed rubric recorded
+> - **Unverified / pending:** final event venue logo (still awaiting high-res SVG from organizer)
+>
+> ### Ready to start
+> **Next milestone (M1):** Generate 3 distinct concept layouts for Event #1 and review rendered PNGs against `DESIGN.md`. Say when to begin.

@@ -1,55 +1,63 @@
 # Clarity rubric
 
-Use this to decide whether to ask or to generate. A field is **clear** when a stranger could make a design decision from it.
+Use this during Phase 2 (`grilling`) to decide when the design-tree frontier is empty. A field is **clear** when a stranger could make design and verification decisions from it without guessing.
 
-## Blocking fields (must be clear before generating)
+## Blocking fields (must be clear before Phase 4 restatement)
+
+### Universal (every project)
 
 | Field | Clear when | Vague signals |
 | --- | --- | --- |
-| Problem | A specific pain stated as an outcome the user cannot reach today. For creative/learning projects: the experience to create or the skill to learn | "make X easier", "an app for Y", only a solution described |
-| Who has it | A concrete user segment with a context (role, setting, frequency) | "everyone", "businesses", "users" |
-| Current workaround | What they do today and why it fails. For creative projects: existing alternatives and what they lack | unknown, or "nothing exists" without checking |
-| Success | An observable result: time saved, errors avoided, revenue, a finished playable build, a skill demonstrated | "better", "efficient", "modern" |
-| Form factor | Web, mobile, desktop, game, CLI, bot, extension, API, data pipeline, or "help me choose" | none stated and the choice changes architecture |
-| Builder and constraints | Who builds it (the user, someone else, a team), budget, timeline, skill level | unknown and likely to change the stack |
-| Data source (when the core value depends on data the user does not create) | A named, accessible, legally usable source, or a realistic collection plan | dashboards, analytics, or ML with "we'll get the data somehow" |
-| Regulated domain (when health, payment processing or holding funds (not manual payment logging or storefront checkouts), minors, biometrics, automated messaging, or aggregated public-record analysis of named people are involved; private profiling is declined) | Jurisdiction and the main obligations known or explicitly to be researched | sensitive data with no mention of law, consent, or vendor compliance |
-| Learning split (when learning is a top goal) | Which parts the learner writes vs. what the agent scaffolds | "I want to learn X" with no split |
+| Problem or goal | A specific pain, creative experience, research question, or operational outcome stated concretely | "make X easier", "an app/video/doc for Y", only a tool or feature named |
+| Audience / user | A concrete person or group with context (role, channel, setting, frequency) | "everyone", "users", "clients", "people online" |
+| Current state / workaround | What exists today and why it falls short (or what existing alternatives lack for creative work) | unknown, or "nothing exists" without checking |
+| Observable success ("done") | A concrete, checkable outcome: time saved, errors avoided, pass/fail test, deliverable accepted by a named reviewer, or skill demonstrated | "better", "clean", "modern", "high quality" |
+| Deliverable / form factor | Exact output: web app, CLI, pipeline, game, poster series, video/motion edit, 3D scene, report, SOP, or "help me choose" | unspecified when it changes tools or structure |
+| Owner, builder & constraints | Who executes it, budget, timeline, target platforms/devices/formats, and locked choices | unknown and likely to change scope or tooling |
 
-## Important fields (assume with a recommendation if not answered)
+### Domain-triggered blocking fields
 
-| Field | Default assumption if user says "assume" |
+| Trigger | Clear when | Vague signals |
+| --- | --- | --- |
+| External data or assets (dashboards, ML, media, posters, research) | Named, accessible, legally usable sources/assets (licenses, fonts, footage, datasets) or a concrete capture/collection plan | "we'll get the data/assets later", unlicensed scraping |
+| Regulated or sensitive domain (health, minors, payment processing/holding funds, biometrics, automated messaging, aggregated public-record analysis of named people) | Jurisdiction, main obligations, vendor compliance needs, and legal-review gate acknowledged | sensitive data with no mention of law, consent, or vendor compliance |
+| Learning is a top goal | Explicit split between what the learner executes vs. what the agent scaffolds/reviews | "I want to learn X" with no split |
+| Non-software review / delivery specs (creative, video, 3D, writing, ops) | Output specs (dimensions, aspect ratio, duration, codec, print bleed, word count, citation style) and who signs off | "make a poster/video/report" with no target format or acceptance bar |
+
+## Important fields (assume with a recommendation when unanswered)
+
+| Field | Default assumption if user replies "assume" |
 | --- | --- |
-| Builder goals (learning, portfolio, revenue, internal use) | Working product first, documentation second |
-| Monetization | None for personal tools; free core + paid extras or trial for products; prices as hypotheses |
-| Data sensitivity | User-entered data only; treat personal data as sensitive |
-| Scale | Under 1,000 users and modest data for the first release |
-| Offline / connectivity | Online-first unless users are mobile in low-connectivity regions |
-| Integrations | None in the MVP; export/import instead |
-| Region and law (non-regulated) | User's country; apply its data-privacy law |
-| Preferred stack | Pick from `architecture-patterns.md` by archetype |
-| Agents, models, skills available | Single agent; inventory installed skills |
-| Accessibility and language | WCAG 2.2 AA for web; platform accessibility otherwise; user's local languages if relevant |
+| Primary priority | Working deliverable first, portfolio/documentation second |
+| Monetization | None for personal/internal/creative-practice work; hypothesis-driven for commercial products |
+| Data/content sensitivity | Treat personal, client, and unpublished assets as private; keep out of public repos |
+| Initial scale | Modest first release (under 1,000 users, or single batch/campaign) |
+| Offline / connectivity | Online-first unless mobile/field use requires offline |
+| Integrations | None in MVP; manual import/export or file handoff first |
+| Region and law (non-regulated) | User's jurisdiction; standard privacy and copyright hygiene |
+| Verification level | Light: local smoke/rubric check; Standard: automated `verify` command + CI + fresh review |
+| Accessibility & language | WCAG 2.2 AA for web; readability/subtitles/contrast for media; user's target language |
 
-## Question bank (ask the one most decision-shaping gap, in plain words)
+## Contradictions and loopholes to catch early
 
-- Problem: "Walk me through the last time this went wrong. What happened, and what did it cost?"
-- Who: "Who feels this most: [A], [B], or [C]? I'd start with [A] because they hit it daily and are reachable."
-- Workaround: "What do they use today: paper, chat, spreadsheets, an app? I'll assume [X] unless you know otherwise."
-- Success: "What would make this worth it? My suggestion: [concrete result]."
-- Form factor: "Where will it be used, on a phone mid-task or at a desk? I recommend [X] because [reason]."
-- Builder and constraints: "Who will build this, and is there any money for monthly costs? I'll assume you build it alone with zero monthly cost."
-- Data source: "Where will the data come from: users enter it, a public dataset, an export from a system you can access? Without a source the dashboard is empty."
-- Regulated domain: "This involves [health data / minors / payments]. That brings legal rules and can rule out free vendors. OK if I design for [compliance approach] and flag a legal check before real data?"
-- Learning split (if learning is a top goal): "Which parts do you want to write yourself, and which boilerplate should the agent set up?"
-- Solution-only input: "What problem does [their feature] solve, and for whom? I want the build to target the pain, not just the feature."
+Flag these in your first reply or the earliest grilling round:
 
-## Contradictions to resolve before generating
+- **Zero budget + paid workloads:** heavy LLM inference, paid APIs, cloud GPUs, or commercial stock/software licenses with ₱0/$0 budget.
+- **Strict privacy/on-prem + external APIs:** sensitive/client data sent to free third-party API tiers (which may log or train on inputs and lack a DPA).
+- **Regulated data + non-compliant vendors:** health/minors/payment processing on tiers without a BAA/DPA or required compliance.
+- **Empty-source trap:** analytics, ML, research, or media projects with no accessible, licensed dataset, footage, or brand assets.
+- **Commercial product on non-commercial tier:** free hosting, datasets, fonts, or model weights whose license forbids commercial use.
+- **Timeline vs. scope mismatch:** multi-month feature or deliverable list squeezed into a weekend or 1–2 week window. Propose a hard cut.
+- **Unverifiable "done":** goals with no way to test, inspect, or judge pass vs. fail.
+- **No distribution path:** "sell to businesses/clients" with no concrete way to reach the first 5–10 buyers.
+- **Premature automation:** asking for self-merging PRs, always-on bots, or multi-agent fleets before the manual workflow works and real users exist.
 
-- Zero budget plus heavy server workloads (real-time video, large LLM inference, paid APIs at scale).
-- Strict privacy or on-premises requirement plus sending data to third-party APIs.
-- Regulated data plus vendors or plans that do not offer the required compliance (e.g. no BAA on the chosen tier).
-- Analytics, dashboard, or ML product with no accessible data source, or a cold-start crowdsourcing plan on a short timeline.
-- "Sell to businesses" with no way to reach any business.
-- Short timeline plus a feature list longer than the MVP can hold. Propose a cut.
-- Free tier whose terms forbid commercial use, for a commercial product.
+## Question framing guide (use inside `grilling` rounds)
+
+- **Problem:** "Walk me through the last time this broke or fell short. What happened, and what did it cost?"
+- **Audience:** "Who feels this most: [A], [B], or [C]? I recommend starting with [A] because [reason]."
+- **Success / verification:** "How will we prove this works without guessing? I recommend [concrete pass/fail check or deliverable rubric]."
+- **Form factor:** "Where will people use or view this? I recommend [X] because [reason]."
+- **Data / assets:** "Where do the [data / brand assets / footage / sources] come from, and do we have rights to use them?"
+- **Regulated domain:** "This touches [health / minors / payments]. That adds legal rules and restricts free tiers. Should I enable Production gates and require a legal review before any real data?"
+- **Scope cut:** "In [timeline], [A + B] fits cleanly if we move [C] to v2. Should we lock that MVP?"

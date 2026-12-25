@@ -1,29 +1,31 @@
-# init-prompt profile (example)
+# init-project profile (example)
 
-Copy this file to `~/.agents/init-prompt/profile.md` and edit it. `init-prompt` reads it on every run and builds each project's skill routing from it. Keep it outside the skill repo; it describes your setup, not everyone's.
+Copy this file to `~/.agents/init-project/profile.md` and edit it. `init-project` reads it on every run to build each project's lean skill plan. Keep it outside the skill repo so your personal setup stays private and updates never overwrite it.
 
 ## Scopes
 
-- `always`: routed in every project.
-- `when: <condition>`: routed only when the condition fits the project (e.g. `web-ui`, `data-heavy`, `standard`, `production-gates`, `nontrivial-logic`, `game`).
-- `opt-in`: listed as available, but used only after the user approves each time (paid, multi-provider, or sends data externally).
+- `always`: routed in every project (when relevant to the project domain).
+- `when: <condition>`: routed only when the condition fits (e.g. `web-ui`, `standard`, `production-gates`, `nontrivial-logic`, `data-heavy`, `posters`, `video-motion`, `3d`).
+- `opt-in`: listed as available, used only after explicit approval each time (paid, multi-provider, or sends data externally).
 
-`ambient: yes` marks a skill that shapes every phase (communication style, minimal-change discipline). It does not count toward the per-task limit.
+`ambient: yes` marks a skill that shapes every phase (communication style, minimal-change discipline). It does not count toward the per-task skill limit.
 
 ## Rules
 
-- At most two non-ambient skills loaded for the current task (splitting phases does not raise the limit).
-- A router skill picks the specialist and then stops counting; a specialist replaces the general skill for its task. Do not load competing skills for the same job.
-- Skills with `disable-model-invocation: true` are user-invoked: the agent asks you to run them.
-- If a listed skill is not installed, say so and continue without it.
+- Keep project `AGENTS.md` thin—list only the skills that actually fit this project, not a catalog of everything installed.
+- At most two non-ambient skills loaded for the current task (a router stops counting once it hands off; a specialist replaces the general skill for its task).
+- Skills with `disable-model-invocation: true` are user-invoked: the agent asks you to run `/<skill>`.
+- If a listed skill is not installed, report it with its install command and continue without it.
 
 ## Skills
 
 | Skill | Scope | Ambient | Phase | Role |
 | --- | --- | --- | --- | --- |
-| brainstorming | always | no | Planning | turn the brief into an approved design |
+| ponytail | always | yes | Every phase | smallest complete change |
+| grilling | always | no | Planning | relentless design-tree interview to close loopholes |
+| codebase-design | when: software | no | Architecture | deep modules and clear seams |
+| tdd | when: nontrivial-logic | no | Implementation | test-first for rules, parsers, money |
 | shadcn | when: web-ui | no | UI build | components and theming |
-| webapp-testing | when: web-ui and standard | no | Testing | Playwright end-to-end checks |
-| code-review | when: standard | no | Review | review each milestone diff |
-| security-review | when: production-gates | no | Security | security pass before real data |
-| council | opt-in | no | Major review | multi-model review of big decisions |
+| code-review | when: software | no | Review | fresh-agent diff review before closing milestones |
+| retro | always | no | Post-milestone | user-invoked `/retro` to turn mistakes into checks |
+| council | opt-in | no | Major review | multi-model review of big decisions; paid |

@@ -1,110 +1,93 @@
 ---
-name: init-prompt
-description: Turns a rough problem description (with or without a proposed solution) into a complete, copy-paste project initialization prompt covering problem analysis, scope, architecture and infrastructure, Mermaid diagrams, data model, security, monetization, design, testing, recommended agent skills, and a delivery plan. Interviews the user first when the problem is vague instead of producing a vague prompt. Works for apps, SaaS, data projects, games, bots, and tools. Use when the user says init-prompt, asks to turn an idea or problem into a project prompt, wants a prompt to start or bootstrap a new project with an AI agent, or says "make me an initialization prompt".
+name: init-project
+description: Initialize a new project (software, data, creative/media, research, or operations) in the current workspace: interview, verify understanding, scaffold repo and plan, and run readiness checks. Use when starting a project from an idea or problem.
 ---
 
-# init-prompt
+# init-project
 
-Turn a problem into a project initialization prompt that a coding agent can start from. The output is a single copy-paste prompt. The value of this skill is everything a user normally forgets to say: who actually has the problem, what success looks like, constraints, architecture, data, legal risk, failure states, testing, cost, skills, and the order of work.
+Turn a raw idea or problem into an **initialized, verified workspace** ready for execution in the current session across any domain: software, data, creative/media (posters, video/motion, 3D), research/writing, or operations.
 
-Never produce a prompt from an unclear problem. A vague prompt in, vague product out. Clarify first.
+## Conversation rules
 
-## Conversation rules (all phases)
-
-- **Match the user.** Reply in the user's language and at their technical level. With non-technical users, ask about outcomes ("Does it need to work on two phones?"), not technology ("Do you need sync?"). Keep technical detail for the final prompt.
-- **One decision topic per message**, with a recommended answer and a one-line reason so the user can reply "yes". Offer 2–4 concrete options when useful.
-- **"Assume" / "you decide"**: adopt the recommendation, record it as an assumption, move on. Never re-ask the same topic.
-- **Fatal issues first.** If the first message contains contradictions (see rubric) or safety/legal red flags, name them briefly in your first reply (one compact bullet per issue), then ask the question that resolves the biggest one (or bundle all of them if the user said "generate now").
-- **Mind changes.** If the user changes an earlier answer, re-check the rubric and contradictions against the new answer and say which earlier decisions it affects.
-- **Turn order:** clarity gate → solution choice → agents/tools (may be merged into the brief) → brief confirmation → prompt.
+- **Match the user.** Reply in the user's language and technical level. Ask non-technical users about outcomes, not implementation mechanics.
+- **Preserve verbatim intent.** Record the user's original problem statement word-for-word and keep it unchanged in `PROJECT_PLAN.md`.
+- **Facts are your job; decisions are the user's.** Inspect the workspace, check installed tools/skills, and verify volatile vendor limits, licenses, or compliance tiers with tools or subagents instead of asking the user.
+- **Lead with fatal issues.** Surface contradictions or safety/legal red flags immediately as compact bullets before interviewing further.
+- **Respect locked choices and mind changes.** Treat locked constraints (stack, budget, audience, tools) as inputs to verify. When the user changes an earlier answer, recompute downstream decisions and state what changed.
+- **"Assume" / "generate now":** adopt recommended defaults for non-blocking fields and record them as explicit assumptions. Bundle any remaining blocking loopholes or legal/budget contradictions into one compact confirmation round with recommended defaults.
 
 ## Workflow
 
-### Phase 1 — Intake
+### Phase 1 — Verbatim intake & workspace scan
 
-Extract what the user already said into the brief fields in `references/clarity-rubric.md`. Do not ask about anything already answered. Note:
+1. Capture the user's initial description verbatim.
+2. Classify the domain (**Software**, **Data/Analytics**, **Creative/Media**, **Research/Writing**, **Business/Operations**, or **Hybrid**). Note whether a separate builder/contributor will execute it and whether learning is a top goal.
+3. Inspect the current workspace silently (`git status`, existing files, local runtimes or domain tools). Keep the workspace untouched until Phase 5.
 
-- whether a solution was proposed;
-- who will **build** it, and on which machine the prompt will run (the requester may be a non-technical owner handing the prompt to someone else);
-- what the user has **locked** (fixed stack, segment, price). Locked decisions are inputs, not things to re-litigate.
+**Done when:** verbatim brief is captured, domain is classified, and workspace state is known.
 
-If the user describes only a solution, treat the underlying problem as unknown and ask for it. For creative or learning projects (games, art tools, learning exercises), the "problem" is the experience or skill gap; do not force business-pain language.
+### Phase 2 — Relentless grilling (`grilling`)
 
-### Phase 2 — Clarity gate
+Invoke the `grilling` skill (if installed; otherwise apply its design-tree frontier method directly) against [`references/clarity-rubric.md`](references/clarity-rubric.md).
 
-Score the brief against `references/clarity-rubric.md`.
+- Map open decisions as a **design tree**. Ask the full **frontier** per round (every decision whose prerequisites are settled), numbered with a recommended answer worded so "yes" accepts it. Wait for answers before the next round.
+- Stress-test proposed solutions for loopholes (missing data/assets, impossible timelines, cost traps, license limits, or simpler existing tools). If no solution was proposed, present 2–3 distinct approaches (outcome, effort, cost, main risk) and recommend one.
 
-- If any **blocking** field is missing, vague, or contradictory, ask — do not generate.
-- After about 6 questions, offer to assume the remaining non-blocking fields.
-- Stop once every blocking field is clear. Do not grill for the sake of it.
-- Form factor may be deferred when no solution was given: the Phase 3 options can settle it.
-- **"Generate now"** (at the start or mid-way) skips the Phase 6 question (default: single agent) and the Phase 7 confirmation. If blocking fields or fatal issues that change architecture, legality, or budget remain, bundle them into **one** final message, each with a recommended default, so the user can reply "ok" (this overrides the one-topic rule). Assume everything else and list it.
+**Done when:** the design-tree frontier is empty, every blocking field in `clarity-rubric.md` is clear, and all contradictions are resolved.
 
-### Phase 3 — Solution shaping
+### Phase 3 — Architecture, verification & skill plan
 
-- **User proposed a solution:** test it against the problem: does it remove the pain, is there a simpler version, does an existing free tool already solve it, can this builder realistically build and deliver it (and sell it, if commercial). For regulated domains, check that the chosen vendors offer the needed compliance tier (e.g. a HIPAA BAA) and allow commercial use at the user's budget; verify with web search when available. Fatal issue → ask and wait. Minor issues → fold into the prompt as requirements or risks.
-- **No solution** (including vague asks like "an app for X"): propose 2–3 distinct approaches covering what the user gets, effort, running cost, and main risk — as a compact table, or short numbered bullets for non-technical or phone users. Recommend one and wait for the choice.
+1. Pick the smallest fitting archetype from [`references/project-archetypes.md`](references/project-archetypes.md) and adapt its layout and verification harness. For a new web project, read `~/.agents/instructions/web-stack.md` when present.
+2. Set two independent controls:
+   - **Ceremony:** `Light` (personal, learning, creative/one-off, single user, or ≤2 weeks) or `Standard` (public/commercial product, portfolio showcase, multi-contributor, or >2 weeks). Personal, learning, or creative projects stay `Light` even past 2 weeks.
+   - **Production gates:** `on` when handling regulated data, minors, payment processing/holding funds, paid B2B/multi-tenant data, or aggregated public-record analysis of named people; otherwise `off`.
+3. Define the **pass/fail verification harness** following the trust pyramid (**sound structure → static analysis/linters → runnable pass/fail verification → prose → human review**):
+   - Software/data: one runnable `verify` command (typecheck, lint, tests, build, or data-quality checks) + smoke test. Enforce recurring rules in tools before prose.
+   - Non-software: verify required local tools on `PATH` and define objective deliverable checks (format, dimensions, citations, rubric) plus visual/human sign-off.
+   - Plan for fresh independent review (`code-review` or fresh rubric critique) before closing milestones, post-milestone `retro` to turn mistakes into checks, and an anti-drift discipline (revert and fix `PROJECT_PLAN.md` instead of patching drift).
+   - Defer heavy automation (self-merging PRs, scheduled loops, multi-agent fleets) until real users and reliable checks exist.
+4. Resolve skills using [`references/skill-discovery.md`](references/skill-discovery.md). Ask before installing any new skill.
 
-### Phase 4 — Architecture and facts
+**Done when:** archetype, ceremony, Production gates, verification harness, and skill routing are settled.
 
-Pick the closest archetype in `references/architecture-patterns.md` and adapt it to the constraints. Prefer the smallest architecture that meets the requirements; name the upgrade path instead of building it now. Respect a locked stack; flag only concrete blockers.
+### Phase 4 — Loophole audit & AI restatement gate *(mandatory before any write)*
 
-Free-tier limits, prices, compliance tiers, model names, and versions change. When web search is available, verify the volatile facts used in the prompt and include official doc URLs. Otherwise mark them "verify before relying on this". Never state market size, competitor pricing, or demand as fact — the prompt must make the agent research and label hypotheses.
+1. Audit the plan against [`references/omission-checklist.md`](references/omission-checklist.md) and close every applicable loophole.
+2. **Teach back the plan in your own plain words** (match the depth in [`references/example-output.md`](references/example-output.md)):
+   - Problem/goal restated in your own words and primary audience/user
+   - **In scope** vs. explicitly **out of scope**
+   - Key decisions, structure/stack/tools, Ceremony + Production gates, and explicit assumptions
+   - Loopholes or risks caught and how the plan closes them
+   - Exact verification bar (pass/fail command or deliverable rubric)
+   - Exact files, folders, repo actions, and any packages/tools to initialize in Phase 5
+3. Ask directly: **"Is this exactly what you asked for, and are there any loopholes or missing constraints before I initialize the project?"**
+4. Wait for explicit confirmation. If anything is off, loop back and refine the plan before touching disk.
 
-### Phase 5 — Skill discovery and recommendation
+**Done when:** the user explicitly confirms the restated plan and approves any package installs or repo actions.
 
-Follow `references/skill-discovery.md`: start from the user's profile (`~/.agents/init-prompt/profile.md`) when it exists, applying its scopes (always / when / opt-in) to this project; then inventory installed skills, map remaining project phases to them, search and vet skills for uncovered needs, and produce the skills plan with install commands. Never install anything yourself. If the prompt will run on someone else's machine, skip the local inventory but still recommend vetted skills marked "verify installed, else install", and tell the downstream agent to inventory its own skills first.
+### Phase 5 — In-session workspace initialization
 
-### Phase 6 — Agents and tooling
+Execute only what was confirmed in Phase 4, using [`references/init-templates.md`](references/init-templates.md):
 
-Ask once (or infer) which agents, models, and subscriptions the builder has. More than one → include the orchestration section. One → single-agent rule. Never assume paid API access.
+1. **Repository hygiene:** initialize `git` if absent (with user confirmation) and write a domain-appropriate `.gitignore`. Preserve existing uncommitted work.
+2. **Purposeful layout:** create only directories that contain an initial file (starter code, config, manifest, or tool-required output marker).
+3. **Core files:** create `PROJECT_PLAN.md`, lean `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), and `DESIGN.md` (only for UI, visual, or creative projects). Omit global user rules from `AGENTS.md` when already loaded globally.
+4. **Approved scaffold:** for software/data, initialize the minimal starter config, strict type/lint/test setup, single `verify` script, and CI (`Standard` only). For non-software, create the initial domain manifests/checklists.
 
-### Phase 7 — Confirm the brief
+**Done when:** all approved files, folders, and scaffolds exist on disk and match the confirmed plan.
 
-Show a compact brief (8–12 lines, in the user's language and level): problem, user, solution, MVP scope, platform, cost, monetization, skills, agents, assumptions, and anything cut or declined. Omit fields that do not apply, and for non-technical users omit builder-only fields (stack, skills, agents). Ask for "ok" or corrections.
+### Phase 6 — Readiness verification & handoff
 
-### Phase 8 — Generate
+1. Verify the initialized workspace:
+   - Confirm created files exist, contain zero placeholders, and have valid Mermaid syntax.
+   - Run the project's `verify` or smoke check (software/data) or confirm required local tools and manifests (non-software).
+   - Confirm active vs. missing recommended skills (listing install commands only for missing ones).
+2. Deliver the **Project Ready** report using the format in [`references/init-templates.md`](references/init-templates.md) (matching [`references/example-output.md`](references/example-output.md)): created items, checks passed, what remains unverified, optional skill/tool installs, and the ready first milestone.
 
-**Size the prompt first.** Pick two independent settings and state both in the prompt's role section.
-
-*Ceremony* (how much process), by size and timeline:
-
-| Ceremony | When | What changes |
-| --- | --- | --- |
-| Light | personal/internal tool, one user, ≤2 weeks, or a learning/creative project that is not mainly commercial | skip competitor research, market sizing, jobs-to-be-done, Given/When/Then (use a short acceptance checklist), formal threat model (use a short risk list), CI pipelines, E2E suites and benchmarks (run unit tests on core logic + one smoke test locally); one design direction; the 2–3 most useful diagrams; first response ≤6 items |
-| Standard | public or commercial product, portfolio piece, >2 weeks | full template |
-
-Precedence: primarily personal, learning, or creative → Light even past 2 weeks ("maybe sell it later" does not change that). Otherwise Light for ≤2 weeks, Standard beyond. With Standard, still skip any section the brief already answers concretely (e.g. no jobs-to-be-done when user and flow are locked).
-
-*Production gates* (risk), added on top of either ceremony whenever the project is paid B2B, multi-tenant, processes payments or holds funds itself (not manual payment logging or storefront checkouts like itch.io, Steam, or app stores), touches regulated data or minors, or analyzes named people from public records: compliance obligations, vendor compliance tiers, and a legal check before any real data, plus where applicable tenancy and roles, audit log, consent, and small-sample suppression. A one-week internal pilot for minors gets Light ceremony **plus** these gates.
-
-Then fill `references/prompt-template.md`:
-
-- Write to the coding agent in second person, concrete and imperative. Drop sections that do not apply; never leave placeholders.
-- Write the prompt in English unless the builder prefers another language; keep the surrounding reply in the user's language. "I/my" in the prompt is the builder; name the end user separately when different.
-- **Diagrams** (Mermaid, project-specific names): always one *structure* diagram (system context, components, or scene tree) and one *behavior* diagram (core-flow sequence, or core loop for games). Add, when they apply: an ERD (multiple persisted entities) or data lineage (pipelines); a state diagram per lifecycle entity; a deployment diagram for a server runtime or scheduled runners beyond static hosting. Light ceremony: keep only the 2–3 most useful.
-- Use concrete examples from the user's domain.
-- Separate facts, assumptions, and hypotheses. List assumptions explicitly.
-- Do not ask the agent to re-justify locked decisions; ask only for verification notes.
-- If learning is a top goal, set a co-builder mode: the agent explains and scaffolds, the user writes the parts they want to learn.
-- Always include the research-and-plan-first approval gate and the ban on commits, deploys, purchases, or external messages without authorization.
-- See `references/example-output.md` for expected depth and tone.
-
-### Phase 9 — Self-review
-
-Check the draft against `references/omission-checklist.md` and fix every applicable gap. Check that each Mermaid block is plausible (valid diagram keyword, balanced braces, quoted labels containing special characters). Check ceremony: cut anything heavier than it allows, and confirm Production gates are present when triggered.
-
-## Output format
-
-1. One line: what the prompt is for and how to use it (paste into a fresh agent session in an empty project folder; if someone else builds it, send them the prompt).
-2. If Phase 7 was skipped or requirements were cut or declined, 2–3 bullets recapping the tradeoffs.
-3. The prompt in one fenced block opened with **four backticks** and `markdown` so the inner ```` ```mermaid ```` blocks do not break the copy.
-4. Optionally, one line listing skills to install first (omit for non-technical users; the prompt already tells the builder). Nothing else.
+**Done when:** readiness checks have run and the handoff report is delivered.
 
 ## Guardrails
 
-- Never include secrets, personal contact details, or private data in the prompt.
-- Never invent users, testimonials, metrics, or revenue. Prices are hypotheses to validate.
-- Do not over-scope. The MVP must be buildable by the stated builder in the stated time.
-- **Regulated but legitimate** (health, payments, minors' services, B2B data): build it, behind Production gates.
-- **Harmful or abusive parts** (covert surveillance, secret monitoring of minors, automated consequential decisions without human review, private or unconsented profiling or ranking of named individuals; public-record analysis of people is allowed when aggregated and behind Production gates): decline that part, say why in one line, and offer a compliant alternative (transparency, consent, human review, aggregation). Keep the legitimate parts. Refuse entirely only if nothing legitimate remains.
+- **Authorization boundary:** get explicit approval before `git commit`, `git push`, creating remotes, deployments, purchases, installing dependencies/skills, destructive actions, or sending data externally.
+- **Honest evidence:** keep facts, assumptions, and hypotheses separate; mark unverified limits or pricing to verify before relying on them.
+- **Regulated vs. harmful work:** support legitimate regulated projects behind `Production gates` with a legal check before real data. Decline harmful or abusive parts (covert surveillance, unconsented private profiling, automated consequential decisions without human review), state why in one line, and offer a compliant alternative.
