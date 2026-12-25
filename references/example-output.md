@@ -37,55 +37,60 @@ Shows the expected depth, tone, and handoff across both a **software** project a
 >   3. *Silent parser mistakes* → parser never guesses missing prices or auto-confirms drafts.
 > - **Ceremony & gates:** `Light` ceremony, Production gates `off` (manual payment logging only; no card processing).
 > - **Verification bar:** `npm run verify` (`tsc --noEmit && eslint . && vitest run && vite build`) + manual phone-viewport smoke check.
-> - **To initialize now (needs your approval):** `git init`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `PROJECT_PLAN.md`, `DESIGN.md`, starter files (`src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts`), and installing dev/app dependencies (`vite`, `react`, `typescript`, `tailwindcss`, `vitest`, `eslint`).
+> - **Defaults I chose for you:** Tailwind for styling; orders kept on one device with no accounts.
 >
-> **Is this exactly what you asked for, are there any loopholes or missing constraints, and do you approve initializing the repo and installing those dependencies?**
+> **Your approval covers these four things; strike any you don't want:**
+> 1. Create `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `PROJECT_PLAN.md`, `DESIGN.md`, `package.json` and its lockfile, `tsconfig.json`, `eslint.config.js`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts`
+> 2. Run `git init`
+> 3. Install `vite`, `react`, `typescript`, `tailwindcss`, `vitest`, `eslint`
+> 4. Make one local baseline commit
+>
+> **What is wrong or missing? If nothing, shall I go ahead?**
 
-*(User replies: "Yes, exact match — approve init and install.")*
+*(User replies: "Yes, that's it. Go ahead with all four.")*
 
-### Phase 6 — Project Ready handoff
+### Phase 6 — Report
 
-> ## Project Ready — OrderTala
+> ## Project Ready: OrderTala
 >
-> **Initialized in:** `C:\Projects\ordertala`
-> **Ceremony:** `Light` · **Production gates:** `off`
+> **Workspace:** `C:\Projects\ordertala` · **Ceremony:** Light · **Production gates:** off
 >
-> ### Created
-> - `PROJECT_PLAN.md` — verbatim accepted brief, verified plan, Mermaid architecture/ERD/order-state diagrams, milestones, Definition of Done
-> - `AGENTS.md` + `CLAUDE.md` — thin 58-line project map (`npm run verify`, domain boundaries, project skills)
-> - `DESIGN.md` — mobile-first light direction, 44px touch targets, semantic status tokens
-> - `package.json`, `.gitignore`, `src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts` — Vite + strict TS + ESLint + Vitest starter
+> **Created:**
+> - `PROJECT_PLAN.md`: brief, decisions, structure diagram, milestones
+> - `AGENTS.md`, `CLAUDE.md`: 41-line map with the verify command and domain boundary
+> - `DESIGN.md`: mobile-first, 44px touch targets, status colors
+> - Vite, strict TypeScript, ESLint and Vitest starter with `src/domain/money.ts` and its test
 >
-> ### Verification run
-> - **Passed:** `npm run verify` (`tsc`, `eslint`, 1 smoke unit test, `vite build` all green)
-> - **Unverified / pending:** physical Android device check (scheduled in M2)
+> **Passed:**
+> - Workspace check
+> - `npm run verify`: types, lint, 1 test and build
+> - Seen red: changed the expected total in `tests/money.test.ts`; `verify` failed on it and passed once restored
+> - Baseline commit `a1b2c3d`
 >
-> ### Skills & tools
-> - **Active:** `grilling`, `tdd` (Vitest), `shadcn`, `code-review`, `/retro`
+> **Not verified:** behavior on a physical Android phone (planned in M2)
+> **Skills:** `tdd`, `shadcn` and `code-review` are active
 >
-> ### Ready to start
-> **Next milestone (M1):** Deterministic order parser + centavo money domain with unit tests. Say when to begin.
+> **Next, M1:** paste a chat message and get a draft order with a correct balance. Done when the parser tests pass and one real message works end to end. Start with `tdd`. Say when to begin.
 
 ---
 
-## Example 2 — Non-software project (Event poster series)
+## Example 2 — Creative project (event poster series)
 
-### Phase 6 — Project Ready handoff (abridged)
-
-> ## Project Ready — Back Draft Q4 Poster Series
+> ## Project Ready: Back Draft Q4 posters
 >
-> **Initialized in:** `C:\Projects\back-draft-posters`
-> **Ceremony:** `Light` · **Production gates:** `off`
+> **Workspace:** `C:\Projects\back-draft-posters` · **Ceremony:** Light · **Production gates:** off
 >
-> ### Created
-> - `PROJECT_PLAN.md` — verbatim accepted brief, event copy/dates, 1080×1350 IG + A3 print specs, concept-to-export pipeline diagram (`flowchart LR`), sign-off rubric
-> - `DESIGN.md` — brand palette, display/body font pairings, IG safe zones & print-bleed rules, style don'ts
-> - `AGENTS.md` + `CLAUDE.md` — 45-line project map (asset rules, visual review gate, creative skills)
-> - `assets/LICENSES.md`, `working/event-1-notes.md`, `.gitignore` (ignoring `exports/` renders)
+> **Created:**
+> - `PROJECT_PLAN.md`: brief, locked event copy, 1080×1350 and A3 specs, sign-off owner
+> - `DESIGN.md`: palette, type pairing, safe zones, bleed, style don'ts
+> - `AGENTS.md`, `CLAUDE.md`, `assets/LICENSES.md`, `working/event-1-notes.md`, `.gitignore`
 >
-> ### Verification run
-> - **Passed:** workspace files verified, `ffmpeg -version` & brand fonts verified locally, `git check-ignore exports/test.png` confirmed ignored
-> - **Unverified / pending:** `assets/LICENSES.md` has 1 `PENDING` item — final event venue SVG logo (cutoff: Friday; fallback: typographic wordmark)
+> **Passed:**
+> - Workspace check, including that `exports/` is ignored and source art is not
+> - Brand fonts found; `magick -version` ran
+> - Seen red: the size check refused a 1080×1080 sample and accepted a 1080×1350 one
 >
-> ### Ready to start
-> **Next milestone (M1):** Generate 3 distinct concept layouts for Event #1 and review rendered PNGs against `DESIGN.md`. Say when to begin.
+> **Not verified:** venue logo is `PENDING` (cutoff Friday; fallback is a typographic wordmark)
+> **Skills:** `canvas-design` is active
+>
+> **Next, M1:** three concept layouts for event 1. Done when all three pass the size check and the owner picks one. Start with `canvas-design`. Say when to begin.

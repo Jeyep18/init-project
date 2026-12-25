@@ -20,6 +20,8 @@ When a profile exists:
 4. Respect `ambient: yes` skills (they shape style/discipline and do not count toward the per-task skill limit; omit them from project `AGENTS.md` unless project-specific).
 5. Cross-check selected skills against the live session list and disk folders (step 2). Report any missing needed profile skill (with an install command when known or found in step 4) rather than dropping it silently.
 
+With or without a profile, read `~/.agents/instructions/web-stack.md` when it exists and the current operator is starting a web project. Its preferences fill only choices the user left open.
+
 ## 2. Inventory installed skills
 
 Use the session's active skill list first (it includes built-in and plugin skills). Also check disk frontmatter (`name`, `description`, `disable-model-invocation` only—skip full bodies) so user-invoked skills (`disable-model-invocation: true`) are detected:
@@ -53,7 +55,7 @@ Only when an important project phase has **no** matching installed skill (includ
 
 ## 5. Write skills into project `AGENTS.md`
 
-Current harnesses already load installed skill descriptions into session context. Write the compact `## Project skills` section formatted in [`references/init-templates.md`](init-templates.md):
+Current harnesses already load installed skill descriptions into session context. Add a compact `## Project skills` section to `AGENTS.md`:
 - Group matching skills by phase into **3–6 concise bullets** (avoid flat 15-row catalogs).
 - Name the exact test runner for TDD (software/data only), user-invoked triggers (`/<skill>`), and `opt-in` approval rules.
 - Mention the 2-non-ambient-skill cap only if not already in global instructions.

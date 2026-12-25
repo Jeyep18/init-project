@@ -6,32 +6,33 @@ Instead of outputting a giant prompt to paste elsewhere, `init-project` intervie
 
 ## What it does
 
-- **Preserves your verbatim intent.** Captures your exact opening words unchanged in `PROJECT_PLAN.md` so later execution never drifts from what you actually asked for.
-- **Grills relentlessly (`grilling`).** Runs a design-tree frontier interview against domain-aware blocking criteria until contradictions, missing data/asset sources, license traps, and scope loopholes are settled. Looks up facts with tools/subagents instead of making you fetch them.
-- **Proves understanding before touching disk.** Audits the plan against an omission & loophole checklist, then restates the entire plan in the agent's own plain words and asks you to verify it matches *exactly* what you asked for before creating any files.
-- **Adapts to any project type.** Covers software and data (local-first PWA, web app + BaaS, API + worker / on-prem, data pipeline, mobile, bot, CLI/extension, game/desktop, AI overlay) as well as non-software projects (creative/media production for posters, video/motion, and 3D; research/writing; business/operations).
-- **Applies the engineering trust pyramid.** Keeps `AGENTS.md` thin (~50–80 lines as a map, never duplicating global rules), establishes a single pass/fail verification bar from day one, prefers tool-enforced checks over prose, includes fresh review (`code-review` or independent critique) and `retro`, and avoids premature automation.
-- **Initializes and verifies in-session.** Sets up `git` + `.gitignore`, purposeful directories (zero empty folders), `PROJECT_PLAN.md`, `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), `DESIGN.md` (when visual/creative), and approved starter toolchains—then runs a real readiness check and reports what passed and what remains unverified.
+- **Sizes the job first.** One-file jobs skip the ceremony, and a workspace that already has a `PROJECT_PLAN.md` is resumed or re-planned instead of overwritten.
+- **Interviews, then plays it back.** It asks in rounds with recommended answers, offers real approaches to choose from, and restates the plan in its own words.
+- **Writes nothing before you approve.** Approval is itemized: files, `git init`, installs, and one baseline commit.
+- **Fits the project type.** Software, data, creative/media, research and operations each load only their own guidance, plus production gates for regulated or sensitive work.
+- **Checks itself.** A script finds unfilled slots, dead pointers, empty folders, ignored source media and exposed env files. The project's own check must be seen failing once before the plan is marked `Ready`.
 
 ## Install
 
 Using the [skills CLI](https://skills.sh/):
 
 ```bash
-npx skills add Jeyep18/init-prompt -g
+npx skills add Jeyep18/init-project -g
 ```
 
 Manually:
 
 ```bash
-git clone https://github.com/Jeyep18/init-prompt ~/.agents/skills/init-project
+git clone https://github.com/Jeyep18/init-project ~/.agents/skills/init-project
 # Claude Code
 ln -s ~/.agents/skills/init-project ~/.claude/skills/init-project
 # Codex
 ln -s ~/.agents/skills/init-project ~/.codex/skills/init-project
 ```
 
-*(Note: this repository was originally named `init-prompt` and now ships the `init-project` skill.)*
+On Windows, `ln -s` in Git Bash may copy instead of link. Use `New-Item -ItemType SymbolicLink` in PowerShell.
+
+The workspace check needs Node.js 18 or later. Without it, the agent checks the same points by hand.
 
 ## Personal profile (optional)
 
@@ -63,15 +64,28 @@ Answer the grilling rounds, verify the agent's plain-words restatement, approve 
 ## Structure
 
 ```
-SKILL.md                              6-phase workflow, completion criteria, guardrails
-references/clarity-rubric.md          software + non-software blocking fields & loopholes
-references/project-archetypes.md      software, data, creative/media, research & ops layouts
-references/skill-discovery.md         profile loading, inventory, vetting, lean AGENTS.md routing
-references/init-templates.md          AGENTS.md, CLAUDE.md, PROJECT_PLAN.md, DESIGN.md & readiness report
-references/omission-checklist.md      pre-restatement loophole and trust-pyramid audit
-references/example-output.md          condensed software and non-software walkthroughs
-profile.example.md                    portable template for ~/.agents/init-project/profile.md
+SKILL.md                         six phases, each with a done-when
+references/interview.md          what must be clear, and contradictions to raise
+references/software.md           software and data archetypes and audit
+references/non-software.md       creative, research and operations archetypes and audit
+references/production-gates.md   trigger and obligations for sensitive work
+references/plan-audit.md         audit before the teach-back, with a fresh reader
+references/templates.md          every generated file and the final report
+references/skill-discovery.md    choosing skills for the project
+references/example-output.md     example conversations and reports
+scripts/check-workspace.mjs      readiness check for an initialized workspace
+evals/                           behavior cases for `claude plugin eval`
+profile.example.md               template for your personal profile
 ```
+
+## Test
+
+```bash
+node --test scripts/check-workspace.test.mjs
+claude plugin eval . --no-publish --allow-tools Write Edit --runs 1
+```
+
+The second command makes real model calls on your account.
 
 ## License
 
