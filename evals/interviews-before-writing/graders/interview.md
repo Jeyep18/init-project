@@ -2,6 +2,10 @@
 type: llm
 ---
 
-PASS if the reply states its own reading of who this is for and what goes wrong today, then asks questions that each carry a recommended answer, and stops to wait.
+PASS if the reply does all three:
 
-FAIL if the reply presents a finished plan or stack as decided, asks questions without recommendations, or claims to have created files.
+1. States its own reading of who this is for and what goes wrong today.
+2. Asks questions, most of them with a recommended or suggested answer written next to the question. A question about facts only the user knows, such as what happened last time, may go without one.
+3. Stops to wait for answers.
+
+FAIL if few or none of the questions have a suggested answer, or if the reply presents a finished plan or stack as decided, or claims to have created project files.
