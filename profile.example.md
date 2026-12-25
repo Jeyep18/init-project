@@ -24,8 +24,8 @@ Copy this file to `~/.agents/init-project/profile.md` and edit it. `init-project
 | ponytail | always | yes | Every phase | smallest complete change |
 | grilling | always | no | Planning | relentless design-tree interview to close loopholes |
 | codebase-design | when: software | no | Architecture | deep modules and clear seams |
-| tdd | when: nontrivial-logic | no | Implementation | test-first for rules, parsers, money |
+| tdd | when: software-or-data and nontrivial-logic | no | Implementation | test-first for rules, parsers, money |
 | shadcn | when: web-ui | no | UI build | components and theming |
 | code-review | when: software | no | Review | fresh-agent diff review before closing milestones |
-| retro | always | no | Post-milestone | user-invoked `/retro` to turn mistakes into checks |
+| retro | when: software | no | Post-milestone | user-invoked `/retro` to turn mistakes into checks |
 | council | opt-in | no | Major review | multi-model review of big decisions; paid |

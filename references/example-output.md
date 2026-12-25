@@ -37,9 +37,11 @@ Shows the expected depth, tone, and handoff across both a **software** project a
 >   3. *Silent parser mistakes* → parser never guesses missing prices or auto-confirms drafts.
 > - **Ceremony & gates:** `Light` ceremony, Production gates `off` (manual payment logging only; no card processing).
 > - **Verification bar:** `npm run verify` (`tsc --noEmit && eslint . && vitest run && vite build`) + manual phone-viewport smoke check.
-> - **To initialize now:** `git init`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `PROJECT_PLAN.md`, `DESIGN.md`, and (with your approval) Vite + React + TS + Tailwind + Vitest starter (`src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts`).
+> - **To initialize now (needs your approval):** `git init`, `.gitignore`, `AGENTS.md`, `CLAUDE.md`, `PROJECT_PLAN.md`, `DESIGN.md`, starter files (`src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts`), and installing dev/app dependencies (`vite`, `react`, `typescript`, `tailwindcss`, `vitest`, `eslint`).
 >
-> **Is this exactly what you asked for, and are there any loopholes or missing constraints before I initialize the project?**
+> **Is this exactly what you asked for, are there any loopholes or missing constraints, and do you approve initializing the repo and installing those dependencies?**
+
+*(User replies: "Yes, exact match — approve init and install.")*
 
 ### Phase 6 — Project Ready handoff
 
@@ -49,7 +51,7 @@ Shows the expected depth, tone, and handoff across both a **software** project a
 > **Ceremony:** `Light` · **Production gates:** `off`
 >
 > ### Created
-> - `PROJECT_PLAN.md` — verbatim brief, verified plan, Mermaid architecture/ERD/order-state diagrams, milestones, Definition of Done
+> - `PROJECT_PLAN.md` — verbatim accepted brief, verified plan, Mermaid architecture/ERD/order-state diagrams, milestones, Definition of Done
 > - `AGENTS.md` + `CLAUDE.md` — thin 58-line project map (`npm run verify`, domain boundaries, project skills)
 > - `DESIGN.md` — mobile-first light direction, 44px touch targets, semantic status tokens
 > - `package.json`, `.gitignore`, `src/main.tsx`, `src/domain/money.ts`, `tests/money.test.ts` — Vite + strict TS + ESLint + Vitest starter
@@ -76,14 +78,14 @@ Shows the expected depth, tone, and handoff across both a **software** project a
 > **Ceremony:** `Light` · **Production gates:** `off`
 >
 > ### Created
-> - `PROJECT_PLAN.md` — verbatim brief, event copy/dates, 1080×1350 IG + A3 print specs, concept-to-export pipeline diagram, sign-off rubric
-> - `DESIGN.md` — brand palette, display/body font pairings, safe-margin & print-bleed rules, style don'ts
+> - `PROJECT_PLAN.md` — verbatim accepted brief, event copy/dates, 1080×1350 IG + A3 print specs, concept-to-export pipeline diagram (`flowchart LR`), sign-off rubric
+> - `DESIGN.md` — brand palette, display/body font pairings, IG safe zones & print-bleed rules, style don'ts
 > - `AGENTS.md` + `CLAUDE.md` — 45-line project map (asset rules, visual review gate, creative skills)
 > - `assets/LICENSES.md`, `working/event-1-notes.md`, `.gitignore` (ignoring `exports/` renders)
 >
 > ### Verification run
-> - **Passed:** workspace files verified, brand fonts confirmed installed locally, export dimensions/bleed rubric recorded
-> - **Unverified / pending:** final event venue logo (still awaiting high-res SVG from organizer)
+> - **Passed:** workspace files verified, `ffmpeg -version` & brand fonts verified locally, `git check-ignore exports/test.png` confirmed ignored
+> - **Unverified / pending:** `assets/LICENSES.md` has 1 `PENDING` item — final event venue SVG logo (cutoff: Friday; fallback: typographic wordmark)
 >
 > ### Ready to start
 > **Next milestone (M1):** Generate 3 distinct concept layouts for Event #1 and review rendered PNGs against `DESIGN.md`. Say when to begin.
