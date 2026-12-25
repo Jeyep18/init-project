@@ -20,7 +20,7 @@ Take a raw idea to a workspace where the first milestone can start. The intervie
 ## Phase 1: Size it up
 
 1. Keep the user's opening words verbatim. After a full pivot, the pivoted brief replaces them.
-2. Scan silently: existing files, whether this directory is itself a repo root or sits inside another repo, and versions of relevant tools (skip those when someone else builds on another machine).
+2. Scan silently: existing files, whether this directory is itself a repo root or sits inside another repo, and versions of relevant tools (skip those when someone else builds on another machine). Read `~/.agents/init-project/profile.md` when it exists, unless the request says someone else will build this.
 3. Take the branch that fits:
    - **One file or a throwaway:** say this skill is more than it needs, and offer to build it directly.
    - **`PROJECT_PLAN.md` exists and the request changes the plan,** whatever its status: interview only what changed, then take it through Phases 3 to 6. Once approved, record it in **Decisions** and set the status to `Planned` until Phase 6 passes again.
@@ -44,8 +44,8 @@ Take a raw idea to a workspace where the first milestone can start. The intervie
 
 ## Phase 2: Interview
 
-1. Open with your current reading in two or three lines: what they want, for whom, and why. Mark what you inferred. Raise fatal contradictions here.
-2. Run the `grilling` skill against [`references/interview.md`](references/interview.md). If it is not installed, ask in rounds: every question answerable now, numbered, each with a recommended answer that "yes" accepts, then wait.
+1. Before writing any question, load the `grilling` skill and read [`references/interview.md`](references/interview.md). Do this for every project, however small or creative. `grilling` sets how you ask; the guide sets what must be clear. If `grilling` is not installed, ask in rounds: every question answerable now, numbered, each with a recommended answer that "yes" accepts, then wait.
+2. Open with your current reading in two or three lines: what they want, for whom, and why. Mark what you inferred. Raise fatal contradictions here.
 3. Ask only what would change the result. Decide the rest and say so.
 4. End each round with a short ledger of what is settled and what is open, so a long session survives context loss.
 5. Once the goal is clear, lay out two or three real approaches with outcome, effort, cost and main risk, recommend one, and let the user pick. If only one is sensible, say why the others fail.
