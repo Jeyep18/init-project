@@ -182,4 +182,4 @@ exports/
 **Next, M1:** {{slice and done-when check}}. Start with {{skill or first action}}.
 ```
 
-For a separate builder, add numbered setup steps: open the folder, confirm `UNVERIFIED` decisions, install, run the verify command, see it fail on a planted error, set the plan to `Ready`, start M1.
+For a separate builder, add numbered setup steps: open the folder, confirm `UNVERIFIED` decisions, install, run the workspace check from this skill (or go through its points by hand), then run the verify command, see it fail on a planted error, and restore it. Once both checks pass, set the plan to `Ready` and start M1. Until then it stays `Planned`.
