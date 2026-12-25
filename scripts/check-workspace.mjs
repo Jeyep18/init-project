@@ -65,11 +65,8 @@ function gitIgnored(paths) {
   return new Set(result.stdout.split("\0").filter(Boolean));
 }
 
-function unfilledSlots(content) {
-  const withoutBriefQuotes = content.replace(/^## .*brief.*\n(?:(?!## ).*(?:\n|$))*/gim, (section) =>
-    section.replace(/^>.*$/gm, (line) => (line.includes(BRIEF_SLOT) ? line : "")),
-  );
-  return withoutBriefQuotes.match(UNFILLED_SLOT) ?? [];
+function withoutUserBrief(plan) {
+  return plan.replace(/^>.*(?:\n>.*)*/m, (brief) => (brief.includes(BRIEF_SLOT) ? brief : ""));
 }
 
 function mermaidDiagrams(markdown) {
@@ -86,7 +83,8 @@ function checkCoreFiles() {
 function checkTemplates() {
   for (const file of TEMPLATED_FILES.filter((path) => existsSync(at(path)))) {
     const content = read(file);
-    for (const slot of unfilledSlots(content))
+    const generated = file === "PROJECT_PLAN.md" ? withoutUserBrief(content) : content;
+    for (const [slot] of generated.matchAll(UNFILLED_SLOT))
       failures.push(`${file} has an unfilled slot: ${slot}`);
     mermaidDiagrams(content).forEach((diagram, index) => {
       const lines = diagram.split("\n").map((line) => line.trim()).filter(Boolean);
