@@ -182,4 +182,4 @@ exports/
 **Next, M1:** {{slice and done-when check}}. Start with {{skill or first action}}.
 ```
 
-For a separate builder, add numbered setup steps: open the folder, confirm `UNVERIFIED` decisions, install, run the verify command, see it fail on a planted error, set the plan to `Ready`, start M1.
+For a separate builder, add numbered setup steps: open the folder, confirm `UNVERIFIED` decisions, install, run the verify command, see it fail on a planted error, set the plan to `Ready` if the workspace check in this report passed, start M1.

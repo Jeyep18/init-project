@@ -69,6 +69,24 @@ accepts("an inline relative import", { "CLAUDE.md": "Read @./AGENTS.md first.\n"
 accepts("template expressions that are not slots", {
   "AGENTS.md": "Uses `${{ secrets.TOKEN }}` and `{{ user.name }}`\n",
 });
+accepts("template syntax the user wrote", {
+  "PROJECT_PLAN.md": `${readyWorkspace["PROJECT_PLAN.md"]}\n> Show {{status}} on the page\n\nRenders \`{{.Title}}\`\n`,
+});
+rejects("an unfilled brief", /unfilled slot: \{\{the user's accepted words, unchanged\}\}/, {
+  "PROJECT_PLAN.md": "> {{the user's accepted words, unchanged}}\n\n- [ ] done\n",
+});
+accepts("links to files with percent signs in their names", {
+  "AGENTS.md": "[a](docs/Issue%231.md) [b](docs/100%.md) [c](docs/a%20b.md) [d](docs/my%20100%.md)\n",
+  "docs/my 100%.md": "x",
+  "docs/Issue#1.md": "x",
+  "docs/100%.md": "x",
+  "docs/a b.md": "x",
+});
+rejects("a dangling link with a malformed escape", /missing file: docs\/50%\.md/, { "AGENTS.md": "[a](docs/50%.md)\n" });
+rejects("an exports folder ignored for one format only", /exports\/ is not git-ignored/, {
+  ".gitignore": "exports/*.png\n",
+  "assets/LICENSES.md": "# Licenses\n",
+});
 accepts("a diagram with frontmatter", {
   "DESIGN.md": "```mermaid\n---\ntitle: Flow\n---\nflowchart LR\n  a --> b\n```\n",
 });
@@ -95,11 +113,24 @@ test("allows ignored generated directories and an example env file", (t) => {
 
 rejects("a missing core file", /AGENTS\.md is missing/, { "AGENTS.md": null });
 rejects("a CLAUDE.md without the import", /does not import @AGENTS\.md/, { "CLAUDE.md": "rules\n" });
-rejects("an unfilled slot", /unfilled slot: \{\{budget\}\}/, {
-  "PROJECT_PLAN.md": `${readyWorkspace["PROJECT_PLAN.md"]}{{budget}}\n`,
+rejects("an unfilled slot", /unfilled slot: \{\{amounts and dates\}\}/, {
+  "PROJECT_PLAN.md": `${readyWorkspace["PROJECT_PLAN.md"]}{{amounts and dates}}\n`,
 });
-rejects("an unfilled slot in a code fence", /\{\{verify command\}\}/, {
-  "AGENTS.md": "```bash\n{{verify command}}\n```\n",
+rejects("a reworded slot", /unfilled slot: \{\{budget\}\}/, {
+  "DESIGN.md": "{{budget}}\n",
+});
+accepts("a hexagon node named like a slot", {
+  "DESIGN.md": "```mermaid\nflowchart LR\n  a{{source}} --> b\n```\n",
+});
+rejects("a brief slot with text around it", /unfilled slot: \{\{the user's/, {
+  "PROJECT_PLAN.md": "> Brief: {{the user's accepted words, unchanged}}\n\n- [ ] done\n",
+});
+rejects("an exports folder with one format let through", /exports\/ is not git-ignored/, {
+  ".gitignore": "exports/*\n!exports/*.png\n",
+  "assets/LICENSES.md": "# Licenses\n",
+});
+rejects("an unfilled slot in a code fence", /\{\{project name\}\}/, {
+  "AGENTS.md": "```bash\n{{project name}}\n```\n",
 });
 rejects("an unfilled slot in a diagram", /\{\{source\}\}/, {
   "DESIGN.md": "```mermaid\nflowchart LR\n  a[{{source}}] --> b\n```\n",

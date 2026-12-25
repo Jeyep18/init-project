@@ -8,7 +8,9 @@ const SOURCE_DIRS = ["assets", "working", "sources"];
 const UNWALKED_DIRS = new Set([".git", "node_modules", ".venv", "venv"]);
 const SOURCE_MEDIA =
   /\.(mp4|mov|mkv|avi|webm|wav|mp3|m4a|aiff?|flac|ogg|psd|ai|afphoto|afdesign|blend|fbx|obj|glb|png|jpe?g|tiff?|webp|gif|svg|heic|dng|otf|ttf|woff2?|pdf|docx?|csv|xlsx?)$/i;
-const UNFILLED_SLOT = /(?<![\w$])\{\{(?=\S)[^{}]*\}\}/g;
+const UNFILLED_SLOT = /(?<![\w$])\{\{(?=[\p{L}\p{N}])[^{}]*\}\}/gu;
+const BRIEF_SLOT = "{{the user's accepted words, unchanged}}";
+const RENDER_PROBES = ["exports/render.probe", "exports/render.png"];
 const MAX_AGENTS_LINES = 80;
 const DIAGRAM_KEYWORD =
   /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram(-v2)?|erDiagram|gantt|pie|journey|mindmap|timeline|gitGraph|quadrantChart|requirementDiagram|C4\w+|block(-beta)?|architecture-beta|xychart(-beta)?|sankey(-beta)?|packet(-beta)?|kanban)\b/;
@@ -63,6 +65,11 @@ function gitIgnored(paths) {
   return new Set(result.stdout.split("\0").filter(Boolean));
 }
 
+function unfilledSlots(content) {
+  const withoutUserQuotes = content.replace(/^>.*$/gm, (line) => (line.includes(BRIEF_SLOT) ? line : ""));
+  return withoutUserQuotes.match(UNFILLED_SLOT) ?? [];
+}
+
 function mermaidDiagrams(markdown) {
   const fences = markdown.matchAll(/^[ \t]*```mermaid[^\n]*\n([\s\S]*?)^[ \t]*```/gm);
   return [...fences].map(([, body]) => body.replace(/^\s*---\n[\s\S]*?\n\s*---\n/, ""));
@@ -77,7 +84,7 @@ function checkCoreFiles() {
 function checkTemplates() {
   for (const file of TEMPLATED_FILES.filter((path) => existsSync(at(path)))) {
     const content = read(file);
-    for (const [slot] of content.matchAll(UNFILLED_SLOT))
+    for (const slot of unfilledSlots(content))
       failures.push(`${file} has an unfilled slot: ${slot}`);
     mermaidDiagrams(content).forEach((diagram, index) => {
       const lines = diagram.split("\n").map((line) => line.trim()).filter(Boolean);
@@ -97,6 +104,16 @@ function checkPlan() {
     failures.push("PROJECT_PLAN.md has no Definition of Done checklist");
 }
 
+function linkedPath(target) {
+  return target.replace(/(%[0-9a-f]{2})+/gi, (escapes) => {
+    try {
+      return decodeURIComponent(escapes);
+    } catch {
+      return escapes;
+    }
+  });
+}
+
 function checkAgentsMap() {
   if (!existsSync(at("AGENTS.md"))) return;
   const agents = read("AGENTS.md");
@@ -105,7 +122,9 @@ function checkAgentsMap() {
     warnings.push(`AGENTS.md is ${lineCount} lines; the target is ${MAX_AGENTS_LINES} or fewer`);
   const mentions = agents.matchAll(/`([^`\n*<>{}]+\.md)`|\]\(([^)\s#]+\.md)(?:#[^)]*)?\)/g);
   const pointers = new Set(
-    [...mentions].map(([, code, link]) => code ?? decodeURI(link)).filter((path) => !/^([~/]|\w+:)/.test(path)),
+    [...mentions]
+      .filter(([, code, link]) => !/^([~/]|\w+:)/.test(code ?? link))
+      .map(([, code, link]) => code ?? linkedPath(link)),
   );
   for (const path of pointers)
     if (!existsSync(at(path))) failures.push(`AGENTS.md points to a missing file: ${path}`);
@@ -118,15 +137,14 @@ function checkIgnoreRules() {
     (path) => SOURCE_DIRS.includes(path.split("/")[0]) && SOURCE_MEDIA.test(path),
   );
   const envFiles = files.filter((path) => /^\.env(\..+)?$/.test(basename(path)));
-  const renders = existsSync(at("assets/LICENSES.md")) ? ["exports/render.png"] : [];
+  const renders = existsSync(at("assets/LICENSES.md")) ? RENDER_PROBES : [];
   const ignored = gitIgnored([...emptyDirs, ...sourceMedia, ...envFiles, ...renders].filter(Boolean));
 
   for (const dir of emptyDirs)
     if (dir && !ignored.has(dir)) failures.push(`${dir}/ is an empty directory`);
   for (const file of sourceMedia)
     if (ignored.has(file)) failures.push(`${file} is source material but git ignores it`);
-  for (const file of renders)
-    if (!ignored.has(file)) failures.push("exports/ is not git-ignored");
+  if (renders.some((file) => !ignored.has(file))) failures.push("exports/ is not git-ignored");
   for (const file of envFiles) {
     if (ignored.has(file) || /\.(example|sample|template)$/.test(file)) continue;
     const isPrivate = /\.env$|\.local$/.test(file);
