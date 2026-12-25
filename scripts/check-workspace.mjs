@@ -66,8 +66,10 @@ function gitIgnored(paths) {
 }
 
 function unfilledSlots(content) {
-  const withoutUserQuotes = content.replace(/^>.*$/gm, (line) => (line.includes(BRIEF_SLOT) ? line : ""));
-  return withoutUserQuotes.match(UNFILLED_SLOT) ?? [];
+  const withoutBriefQuotes = content.replace(/^## .*brief.*\n(?:(?!## ).*(?:\n|$))*/gim, (section) =>
+    section.replace(/^>.*$/gm, (line) => (line.includes(BRIEF_SLOT) ? line : "")),
+  );
+  return withoutBriefQuotes.match(UNFILLED_SLOT) ?? [];
 }
 
 function mermaidDiagrams(markdown) {

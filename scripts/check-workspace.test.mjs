@@ -70,7 +70,7 @@ accepts("template expressions that are not slots", {
   "AGENTS.md": "Uses `${{ secrets.TOKEN }}` and `{{ user.name }}`\n",
 });
 accepts("template syntax the user wrote", {
-  "PROJECT_PLAN.md": `${readyWorkspace["PROJECT_PLAN.md"]}\n> Show {{status}} on the page\n\nRenders \`{{.Title}}\`\n`,
+  "PROJECT_PLAN.md": `${readyWorkspace["PROJECT_PLAN.md"]}\n## Brief\n\n> Show {{status}} on the page\n\n## Goal\n\nRenders \`{{.Title}}\`\n`,
 });
 rejects("an unfilled brief", /unfilled slot: \{\{the user's accepted words, unchanged\}\}/, {
   "PROJECT_PLAN.md": "> {{the user's accepted words, unchanged}}\n\n- [ ] done\n",
@@ -124,6 +124,9 @@ accepts("a hexagon node named like a slot", {
 });
 rejects("a brief slot with text around it", /unfilled slot: \{\{the user's/, {
   "PROJECT_PLAN.md": "> Brief: {{the user's accepted words, unchanged}}\n\n- [ ] done\n",
+});
+rejects("a quoted slot outside the brief", /unfilled slot: \{\{amounts and dates\}\}/, {
+  "PROJECT_PLAN.md": `${readyWorkspace["PROJECT_PLAN.md"]}\n## Brief\n\n> mine\n\n## Constraints\n\n> Budget: {{amounts and dates}}\n`,
 });
 rejects("an exports folder with one format let through", /exports\/ is not git-ignored/, {
   ".gitignore": "exports/*\n!exports/*.png\n",
