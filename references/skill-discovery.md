@@ -24,7 +24,7 @@ With or without a profile, read `~/.agents/instructions/web-stack.md` when it ex
 
 ## 2. Inventory installed skills
 
-Use the session's active skill list first (it includes built-in and plugin skills). Also check disk frontmatter (`name`, `description`, `disable-model-invocation` only—skip full bodies) so user-invoked skills (`disable-model-invocation: true`) are detected. The session list never shows those, so one found on disk is installed: tell the user to run `/<skill>` themselves, and never report it as missing.
+Use the session's active skill list first (it includes built-in and plugin skills). Also check disk frontmatter (`name`, `description`, `disable-model-invocation` only—skip full bodies) so user-invoked skills (`disable-model-invocation: true`) are detected. The session list never shows those. When one is in a folder the current harness loads, tell the user to run `/<skill>` themselves, and never report it as missing. When it is only in another harness's folder, `/<skill>` will not work here: report it as missing from this harness and say how to add it.
 
 Folders to check:
 
