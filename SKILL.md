@@ -1,98 +1,101 @@
 ---
 name: init-project
-description: "Initialize a new project (software, data, creative/media, research, or operations) in the current workspace: interview, verify understanding, scaffold repo and plan, and run readiness checks. Use when starting a project from an idea or problem."
+description: Turn an idea or problem into a planned, scaffolded, verified project workspace, for software, data, creative/media, research or operations. Use when starting a new project, or when re-planning one that already has a PROJECT_PLAN.md.
 ---
 
 # init-project
 
-Turn a raw idea or problem into an **initialized, verified workspace** ready for execution in the current session across any domain: software, data, creative/media (posters, video/motion, 3D), research/writing, or operations.
+Take a raw idea to a workspace where the first milestone can start. The interview finds what the user wants, a **teach-back** proves you understood it, and only then does anything touch disk.
 
-## Conversation rules
+## Ground rules
 
-- **Match the user.** Reply in the user's language and technical level. Ask non-technical users about outcomes, not implementation mechanics. Write project docs in English by default unless the builder prefers another language.
-- **Preserve accepted verbatim intent.** Record the user's accepted brief word-for-word in `PROJECT_PLAN.md`. On a full pivot, replace it with the pivoted brief; never embed declined harmful text in project files.
-- **Facts are your job; decisions are the user's.** Inspect the workspace, execute local tool checks, and verify volatile vendor limits, licenses, or compliance tiers with tools or subagents instead of asking the user.
-- **Lead with fatal issues.** Surface contradictions, copyright/IP traps, or safety/legal red flags immediately as compact bullets. If the request has harmful parts, decline them in one line and confirm a compliant direction before Phase 2.
-- **Locked choices vs. guardrails & mind changes.** Legal, safety, and copyright guardrails override locked choices (flag the concrete blocker). Otherwise treat locked choices as fixed inputs. On a full domain pivot, restart Phase 1 classification and clear stale assumptions.
-- **`"assume"` / `"generate now"`:** adopt recommended defaults for non-blocking fields and record them as assumptions. If a user replies `"assume"` to a non-legal, non-safety, non-budget blocking field they genuinely cannot know (such as a separate builder's stack), accept the default tagged `[UNVERIFIED — confirm before M1]`. Bundle remaining unsettled blocking fields and contradictions into one compact round. **`"generate now"` and user pressure never waive Phase 4 teach-back and explicit confirmation before disk writes or `git init`.**
+- **Teach-back gate.** Approval is the user's reply to your teach-back, so nothing in the opening request can grant it in advance. Until that reply, the workspace stays untouched: no file writes, no `git init`. For "generate everything now, no questions", skip the interview, fill in defaults, and make the teach-back your first reply. One word from the user then starts the build.
+- **Setup ends where M1 begins.** This skill delivers the plan, the scaffold and a proven verification bar. Product features belong to milestones, which start after the final report, even when the user asks for everything at once. Say so in the teach-back.
+- **Facts are your job, decisions are the user's.** Look up what the workspace, tools and official docs can answer. Put choices to the user with a recommendation.
+- **Match the user.** Use their language and technical level. With non-technical users, ask about outcomes, make the technical calls yourself, and state each in a line. Write project docs in English unless they prefer otherwise.
+- **Honest evidence.** Keep facts, assumptions and guesses apart. Mark anything unchecked `UNVERIFIED`.
+- **Law, safety and copyright** override locked choices. Decline a harmful part in one line, offer a compliant direction, and keep the declined text out of project files.
+- **Separate approval** covers pushes, remotes, deployments, purchases, installing skills, destructive actions and sending data outside. Phase 4 approves only what it lists.
 
-## Workflow
+## Phase 1: Size it up
 
-### Phase 1 — Verbatim intake & workspace scan
+1. Keep the user's opening words verbatim. After a full pivot, the pivoted brief replaces them.
+2. Scan silently: existing files, whether this directory is itself a repo root or sits inside another repo, and versions of relevant tools (skip those when someone else builds on another machine).
+3. Take the branch that fits:
+   - **One file or a throwaway:** say this skill is more than it needs, and offer to build it directly.
+   - **`PROJECT_PLAN.md` exists, status `Planned`:** setup was interrupted. Finish Phases 5 and 6 within its **Approved actions**.
+   - **`PROJECT_PLAN.md` exists, any other status:** interview only what changed, record it in **Decisions**, and take the change through Phases 4 to 6. Set the status to `Planned` until Phase 6 passes again.
+   - **Several independent projects:** agree on an order, then initialize the first.
+   - **One project, with or without existing files:** continue. Existing files and uncommitted edits are the user's; plan around them.
+4. Classify the domain: software, data, creative, research, operations or hybrid. If the user later pivots, redo this phase and drop assumptions from the old idea.
+5. Decide **Production gates**. They are `on` when the project handles any of these, otherwise `off`:
+   - health, biometric or other regulated data
+   - data about minors, or services they use
+   - processing payments or holding funds; recording that a payment happened elsewhere does not count
+   - paid B2B or multi-tenant data
+   - SMS, email or call campaigns to people
+   - aggregated public records about named people
 
-1. Capture the user's accepted opening description verbatim.
-2. Classify the domain (**Software**, **Data/Analytics**, **Creative/Media**, **Research/Writing**, **Business/Operations**, or **Hybrid**). Note whether a separate builder executes on another machine and whether learning is a top goal.
-3. Inspect the current workspace silently: check `git rev-parse --show-toplevel` against the current directory (distinguish a local repo from an ancestor repo), list pre-existing files to preserve, and—unless a separate builder works on another machine—execute version checks (`--version`) on relevant local runtimes/tools. Keep the workspace untouched until Phase 5.
+   When on, load [`references/production-gates.md`](references/production-gates.md) now. Check again whenever scope changes.
 
-**Done when:** accepted verbatim brief is captured, any harmful parts are resolved to a compliant direction, domain is classified, and workspace state is known.
+**Done when:** the branch, domain and gates are decided, and you can say what is already in the workspace.
 
-### Phase 2 — Relentless grilling (`grilling`)
+## Phase 2: Interview
 
-Invoke the `grilling` skill (if installed; otherwise apply its design-tree frontier method directly) against [`references/clarity-rubric.md`](references/clarity-rubric.md).
+1. Open with your current reading in two or three lines: what they want, for whom, and why. Mark what you inferred. Raise fatal contradictions here.
+2. Run the `grilling` skill against [`references/interview.md`](references/interview.md). If it is not installed, ask in rounds: every question answerable now, numbered, each with a recommended answer that "yes" accepts, then wait.
+3. Ask only what would change the result. Decide the rest and say so.
+4. End each round with a short ledger of what is settled and what is open, so a long session survives context loss.
+5. Once the goal is clear, lay out two or three real approaches with outcome, effort, cost and main risk, recommend one, and let the user pick. If only one is sensible, say why the others fail.
 
-- Map open decisions as a **design tree**. Ask the full **frontier** per round (every decision whose prerequisites are settled), numbered with a recommended answer worded so "yes" accepts it. Wait for answers before the next round.
-- Stress-test proposed solutions for loopholes (missing data/assets, copyright traps, impossible timelines, cost/BAA traps, license limits, or simpler existing tools). If no solution was proposed, present 2–3 distinct approaches (outcome, effort, cost, main risk) and recommend one.
+"Assume" accepts your recommendations. A blocking field the user cannot know becomes an `UNVERIFIED` default; legal, safety and budget questions still need an answer.
 
-**Done when:** the design-tree frontier is empty, every blocking field in `clarity-rubric.md` is settled (or explicitly tagged `[UNVERIFIED]` where permitted), and all contradictions are resolved.
+**Done when:** every blocking field is clear or `UNVERIFIED`, no contradiction is open, and the user has picked an approach.
 
-### Phase 3 — Architecture, verification & skill plan
+## Phase 3: Plan
 
-1. Pick the smallest fitting archetype from [`references/project-archetypes.md`](references/project-archetypes.md) and adapt its layout and verification harness. For a new web project built by the current operator, read `~/.agents/instructions/web-stack.md` when present to fill **unlocked** layers only (skip for a separate builder unless shared).
-2. Set two independent controls using this precedence:
-   - **Production gates:** `on` whenever the project collects, stores, processes, or interacts with regulated data, minors, payment processing/holding funds, paid B2B/multi-tenant data, or aggregated public-record analysis of named people (not merely researching public documentation about them); otherwise `off`.
-   - **Ceremony:**
-     1. **`Standard`** wins whenever `Production gates: on`, the project is a public/commercial product or commercial multi-contributor campaign, a portfolio showcase, has >1 builder/contributor, or runs >2 weeks (outside personal/learning/one-off creative)—even if ≤2 weeks.
-     2. Otherwise **`Light`** (personal, learning, one-off creative, single-user internal small-business tool including 1-owner/1-coder, or ≤2 weeks).
-3. Define the **pass/fail verification harness** following the trust pyramid (**sound structure → static analysis/linters → runnable pass/fail verification → prose → human review**):
-   - Software/data: one runnable `verify` command (typecheck, lint, tests, build, or data-quality checks) + smoke test. Enforce recurring rules in tools before prose.
-   - Non-software: execute `--version` checks on required local tools (plus required libraries/fonts) and define objective deliverable checks (format, dimensions, safe zones, citations, rubric) plus visual/human sign-off.
-   - Plan for fresh independent review (`code-review` for code, or fresh rubric critique for non-software) before closing milestones, post-milestone `retro` (for software) or rubric post-mortem to turn mistakes into checks, and anti-drift discipline (revert and fix `PROJECT_PLAN.md` instead of patching drift).
-   - Defer heavy automation (self-merging PRs, scheduled loops, multi-agent fleets) until real users and reliable checks exist.
-4. Resolve skills using [`references/skill-discovery.md`](references/skill-discovery.md). Ask before installing any new skill.
+1. Choose the smallest fitting archetype from [`references/software.md`](references/software.md) or [`references/non-software.md`](references/non-software.md).
+2. Set **Ceremony**. `Standard` when gates are on, the result is a public product or portfolio piece, or several people build it. Otherwise `Light`, which covers personal and learning projects, one-off creative work, and a small business's internal tool.
+3. Define one pass/fail **verification bar**: a runnable `verify` command, or objective deliverable checks. Name who signs off finished work; that belongs to milestones.
+4. Choose skills with [`references/skill-discovery.md`](references/skill-discovery.md).
+5. Draft the plan from [`references/templates.md`](references/templates.md), in the conversation.
+6. Run [`references/plan-audit.md`](references/plan-audit.md) and fix what it finds.
 
-**Done when:** archetype, Production gates, Ceremony, verification harness, and skill routing are settled.
+**Done when:** every applicable audit item passes, and any question that belongs to the user has been answered.
 
-### Phase 4 — Loophole audit & AI restatement gate *(mandatory before any write)*
+## Phase 4: Teach back
 
-1. Audit the plan against [`references/omission-checklist.md`](references/omission-checklist.md) and close every applicable loophole.
-2. **Teach back the plan in your own plain words** (match the depth in [`references/example-output.md`](references/example-output.md)):
-   - Problem/goal restated in your own words and primary audience/user
-   - **In scope** vs. explicitly **out of scope**
-   - Key decisions, structure/stack/tools, Ceremony + Production gates, and explicit assumptions
-   - Loopholes or risks caught and how the plan closes them
-   - Exact verification bar (pass/fail command or deliverable rubric)
-   - Exact files, folders, `git init`, and any package/dependency installs to run in Phase 5
-   - *For non-technical users:* lead with plain-language outcomes in their language, and tuck stack/file details into a compact "For your builder" block.
-3. Ask directly in the user's language whether this matches **exactly** what they asked for, whether any loopholes or constraints remain, and whether they approve initializing the workspace (and installing any listed dependencies).
-4. Wait for explicit confirmation. If anything is off, loop back and refine the plan before touching disk.
+Restate the plan in your own words, at the depth shown in [`references/example-output.md`](references/example-output.md): problem and audience, what is in and out, key decisions, defaults you chose, risks closed, and the verification bar. For non-technical users, lead with outcomes and put technical detail under "For your builder".
 
-**Done when:** the user explicitly confirms the restated plan and approves workspace initialization (and any package installs).
+Then list what approval covers, so the user can strike any item:
 
-### Phase 5 — In-session workspace initialization
+1. files and folders to create or change
+2. `git init`, if needed
+3. packages to install
+4. one local baseline commit
 
-Execute only what was confirmed in Phase 4, using [`references/init-templates.md`](references/init-templates.md):
+Ask what is wrong or missing, and whether to go ahead. A clear yes to the plan as stated opens the gate. "Whatever you think" or a yes with a new condition does not: settle that point, restate it, and ask again.
 
-1. **Repository hygiene:** run `git init` only if the current directory is not already a repo root (and approved), and write or merge a domain-appropriate `.gitignore`. Preserve all pre-existing files untouched; never stage unrelated files.
-2. **Purposeful layout:** create only directories that hold an initial file (starter code, config, manifest). List generated output folders like `exports/` in `.gitignore` without pre-creating empty directories.
-3. **Core files:** create `PROJECT_PLAN.md`, lean `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`), and `DESIGN.md` (only for UI, visual, or creative projects). Merge/append into pre-existing `AGENTS.md` or `CLAUDE.md` without overwriting user content. Omit global user rules from `AGENTS.md` when already loaded globally.
-4. **Approved scaffold:** for software/data (when installs were approved and building on this machine), initialize minimal starter config, strict type/lint/test setup, single `verify` script, and CI (`Standard` only). When installs are deferred or a separate builder works on another machine, create the plan and starter files without installing dependencies. For non-software, create initial domain manifests (such as `assets/LICENSES.md` or `sources/bibliography.md`).
+**Done when:** the user has clearly approved the restated plan, and you know which listed actions are approved. Without approval for files, stop here with the plan in the conversation.
 
-**Done when:** all approved files, folders, and scaffolds exist on disk and match the confirmed plan.
+## Phase 5: Build the workspace
 
-### Phase 6 — Readiness verification & handoff
+Start only when the user has replied to your teach-back with approval; otherwise go back to Phase 4. Do exactly what was approved, using [`references/templates.md`](references/templates.md).
 
-1. Verify the initialized workspace:
-   - Confirm created files exist, contain zero placeholders, and have valid Mermaid syntax (per `init-templates.md`; run `mmdc` if installed).
-   - **Software/data:** run `verify` when dependencies were installed. If installs were declined, deferred, or belong on a separate builder's machine, **skip package-manager scripts that auto-install dependencies** (such as `pnpm` implicit installs); run zero-dependency file/syntax/policy checks and record full `verify` under **Unverified / pending**.
-   - **Non-software:** when executing on this machine, execute `--version` checks on required tools, confirm `git check-ignore` matches ignored output paths (e.g. `exports/`), and surface any `BLOCKED`/`PENDING` rows in `assets/LICENSES.md`.
-   - Confirm active vs. missing recommended skills on this machine (or mark `verify installed on builder machine` for a separate builder).
-2. Deliver the **Project Ready** report using [`references/init-templates.md`](references/init-templates.md) (matching [`references/example-output.md`](references/example-output.md)).
+1. Run `git init` unless this directory is already a repo root. Write or merge `.gitignore`.
+2. Write `PROJECT_PLAN.md` with status `Planned` and the approved actions, then `AGENTS.md`, `CLAUDE.md`, and `DESIGN.md` when there is something visual. Merge into existing files and keep the user's content.
+3. Add the archetype's starter files: the smallest code or content that lets the verification bar run. Create a folder only together with its first real file.
+4. With installs approved, set up strict types, lint, tests and the `verify` command, plus CI for `Standard`. Otherwise write the configuration and leave installing to the builder.
 
-**Done when:** readiness checks have run and the handoff report is delivered.
+**Done when:** every approved item exists, and nothing unapproved was created.
 
-## Guardrails
+## Phase 6: Prove it
 
-- **Authorization boundary:** get explicit approval before initial workspace writes/`git init` (via Phase 4), `git commit`, `git push`, creating remotes, deployments, purchases, installing dependencies/skills, destructive actions, or sending data externally.
-- **Honest evidence:** keep facts, assumptions, and hypotheses separate; mark unverified limits or pricing to verify before relying on them.
-- **Copyright & IP:** decline embedding ripped copyrighted music, footage, fonts, or unlicensed assets; offer royalty-free, licensed, or platform-native alternatives.
-- **Regulated vs. harmful work:** support legitimate regulated projects behind `Production gates` with a legal check before real data. Decline harmful or abusive parts (covert surveillance, unconsented private profiling, automated consequential decisions without human review), state why in one line, and offer a compliant alternative.
+1. Run `node <this skill's directory>/scripts/check-workspace.mjs <workspace>`. Fix failures in files you created and run it again. Report failures in the user's own files and leave those files alone. Without Node, read the script, check the same points by hand and say so.
+2. Run the verification bar and **see it go red**: plant one failing case, confirm the bar catches it, remove it, and confirm the bar is green. For code, use a type error or false assertion. When the deliverable does not exist yet, test the bar on two tiny samples in a temporary directory, one right and one wrong: a render at the correct and the wrong size, a cited and an uncited claim, a task with and without an owner.
+3. When dependencies were not installed, skip package scripts, which may install them implicitly, and report `verify` as pending.
+4. If step 2 passed and step 1 left no failure in your files, change the plan's status to `Ready` with today's date. Otherwise leave it `Planned` and say what is pending.
+5. If the baseline commit was approved, commit only the files this skill created or changed. Leave out any file that already held uncommitted user edits, and name it in the report.
+6. Deliver the report from [`references/templates.md`](references/templates.md), naming M1 and the skill or action that starts it. Wait for the user to begin M1.
+
+**Done when:** the report separates what you saw pass from what is still unverified.
