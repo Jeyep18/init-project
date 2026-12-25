@@ -24,7 +24,9 @@ With or without a profile, read `~/.agents/instructions/web-stack.md` when it ex
 
 ## 2. Inventory installed skills
 
-Use the session's active skill list first (it includes built-in and plugin skills). Also check disk frontmatter (`name`, `description`, `disable-model-invocation` only—skip full bodies) so user-invoked skills (`disable-model-invocation: true`) are detected:
+Use the session's active skill list first (it includes built-in and plugin skills). Also check disk frontmatter (`name`, `description`, `disable-model-invocation` only—skip full bodies) so user-invoked skills (`disable-model-invocation: true`) are detected. The session list never shows those, so one found on disk is installed: tell the user to run `/<skill>` themselves, and never report it as missing.
+
+Folders to check:
 
 - `~/.claude/skills/`, `~/.codex/skills/`, `~/.agents/skills/`, `~/.gemini/antigravity-cli/skills/`
 - Project-local `.agents/skills/`, `.claude/skills/` if the repo already exists

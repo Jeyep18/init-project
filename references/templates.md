@@ -177,7 +177,7 @@ exports/
 **Created:** {{files, one-line purpose each}}
 **Passed:** {{commands run and observed results, including the failure you planted}}
 **Not verified:** {{deferred installs, PENDING or BLOCKED assets, device checks, legal review, UNVERIFIED decisions}}
-**Skills:** {{active; missing with install command}}
+**Skills:** {{active; ones only the user can start, as `/<skill>`; missing with install command}}
 
 **Next, M1:** {{slice and done-when check}}. Start with {{skill or first action}}.
 ```
