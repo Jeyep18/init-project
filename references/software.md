@@ -14,7 +14,7 @@ Pick the smallest archetype that meets the requirements, and name its upgrade pa
 | Game or native desktop app | Engine or desktop |
 | Any of the above plus a model | Add the AI overlay |
 
-Every archetype gets a single `verify` command covering types, lint, tests and build, plus one smoke test through the real entry point. Folders are created with their first real file.
+Every archetype gets a single `verify` command covering types, lint, tests and build, plus one smoke test through the real entry point. Lint includes a function-length limit, about 80 lines and 200 for a UI component, because long functions are cheapest to stop on day one. Folders are created with their first real file.
 
 ## Local-first PWA
 - **Stack:** React, strict TypeScript, Vite, IndexedDB, Vitest.
@@ -73,4 +73,8 @@ Every archetype gets a single `verify` command covering types, lint, tests and b
 - [ ] Secrets, authorization, and the injection risks of this surface are addressed
 - [ ] Each third-party service lists limits, overage behavior and commercial terms
 - [ ] Keyboard, screen reader and reduced motion work; games offer remapping
+- [ ] Display, business rules and data access are separate modules, and the plan names each boundary
+- [ ] Unexpected errors are recorded with their cause and the app version, without personal data
+- [ ] Anything other people will rely on has separate staging, automatic backups, tagged releases and rollback steps
+- [ ] Dependency and secret alerts are proposed, and CI actions are pinned to commit SHAs
 - [ ] Tests match ceremony: `Light` has core unit tests and a smoke test; `Standard` adds integration, end-to-end and CI
